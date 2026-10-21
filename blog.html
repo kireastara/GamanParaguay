@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="blog.css">
+  <script src="chatbot.js" defer></script>
 </head>
 <body class="blog-page">
   <header class="site-header">
@@ -122,6 +123,31 @@
     </div>
     <div class="footer-bottom"><span>© <span id="current-year">2026</span> Sur Capital</span><span>La información de esta página es editorial y no constituye asesoría financiera.</span></div>
   </footer>
+  <aside class="chat-widget" aria-label="Asistente virtual">
+    <section class="chat-panel" id="chat-panel" aria-labelledby="chat-title" hidden>
+      <header class="chat-header">
+        <div><span class="chat-status"></span><h2 id="chat-title">Asistente Sur Capital</h2><p>Información general · Paraguay</p></div>
+        <button class="chat-close" type="button" aria-label="Cerrar chat">×</button>
+      </header>
+      <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions">
+        <p class="chat-message chat-message-bot">¡Hola! Puedo orientarte sobre nuestros servicios, propiedades y cómo empezar. ¿Qué te gustaría saber?</p>
+      </div>
+      <div class="chat-topics" aria-label="Preguntas frecuentes">
+        <button type="button" data-chat-question="Quiero invertir en alquiler">Invertir en alquiler</button>
+        <button type="button" data-chat-question="¿Hay propiedades disponibles?">Propiedades</button>
+        <button type="button" data-chat-question="¿Qué rentabilidad puedo esperar?">Rentabilidad</button>
+      </div>
+      <form class="chat-form">
+        <label class="visually-hidden" for="chat-input">Escribí tu consulta</label>
+        <input id="chat-input" name="message" type="text" maxlength="500" placeholder="Escribí tu consulta..." autocomplete="off" required>
+        <button type="submit" aria-label="Enviar mensaje">Enviar</button>
+      </form>
+      <p class="chat-disclaimer">Asistente automático; los mensajes no se guardan ni se envían. No compartas datos personales o financieros sensibles.</p>
+    </section>
+    <button class="chat-launcher" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="Abrir asistente virtual">
+      <span class="chat-launcher-icon" aria-hidden="true">⌕</span><span class="chat-launcher-label">¿Te ayudamos?</span>
+    </button>
+  </aside>
   <script src="blog.js" defer></script>
 </body>
 </html>
