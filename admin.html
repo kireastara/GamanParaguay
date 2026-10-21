@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a18">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Panel privado de consultas de Sur Capital.">
+  <title>Administración — Sur Capital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <div class="admin-topbar">
+    <a class="brand" href="index.html" aria-label="Sur Capital, sitio público">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-name">SUR<span>CAPITAL</span></span>
+    </a>
+    <div class="admin-topbar-right">
+      <span class="admin-environment"><i></i> PANEL PRIVADO</span>
+      <a href="index.html">Ver sitio ↗</a>
+    </div>
+  </div>
+
+  <main class="admin-main">
+    <section class="admin-login" id="login-panel">
+      <div class="login-emblem"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <p class="eyebrow">Sur Capital · Administración</p>
+      <h1>Bienvenido<em>.</em></h1>
+      <p class="login-copy">Ingresá para gestionar las consultas de inversión recibidas por el equipo.</p>
+      <form id="login-form">
+        <label>Correo electrónico<input type="email" name="email" autocomplete="username" placeholder="admin@empresa.com" required></label>
+        <label>Contraseña<input type="password" name="password" autocomplete="current-password" placeholder="Tu contraseña" required></label>
+        <button class="button button-dark" type="submit">Ingresar al panel <span>↗</span></button>
+        <p class="admin-message" id="login-message" role="status"></p>
+      </form>
+      <p class="login-footnote">Acceso restringido a usuarios autorizados por el administrador del proyecto.</p>
+    </section>
+
+    <section class="dashboard" id="dashboard" hidden>
+      <div class="dashboard-heading">
+        <div><p class="eyebrow">Espacio de trabajo · Paraguay</p><h1>Consultas <em>recibidas.</em></h1><p class="dashboard-subtitle">Una vista consolidada de las personas interesadas en invertir.</p></div>
+        <div class="dashboard-actions">
+          <button class="admin-button admin-button-light" id="refresh-button" type="button">↻ Actualizar</button>
+          <button class="admin-button admin-button-dark" id="export-button" type="button">Descargar Excel <span>↓</span></button>
+          <button class="admin-logout" id="logout-button" type="button">Cerrar sesión ↗</button>
+        </div>
+      </div>
+
+      <div class="dashboard-notice" id="dashboard-notice" role="status" hidden></div>
+
+      <div class="metric-grid">
+        <article class="metric-card"><span>Total de consultas</span><strong id="metric-total">0</strong><small>En todos los estados</small><i>↗</i></article>
+        <article class="metric-card"><span>Nuevas</span><strong id="metric-new">0</strong><small>Requieren primer contacto</small><i>✳</i></article>
+        <article class="metric-card"><span>En seguimiento</span><strong id="metric-follow-up">0</strong><small>Conversaciones abiertas</small><i>↻</i></article>
+        <article class="metric-card"><span>Interés en inversión</span><strong id="metric-investment">0</strong><small>Alquiler o proyecto</small><i>⌂</i></article>
+      </div>
+
+      <section class="lead-management">
+        <div class="lead-toolbar">
+          <div><h2>Base de consultas</h2><p id="results-label">Cargando solicitudes…</p></div>
+          <div class="lead-filters">
+            <label class="search-field"><span>⌕</span><input id="search-input" type="search" placeholder="Buscar nombre, correo, país…"></label>
+            <select id="status-filter" aria-label="Filtrar por estado"><option value="all">Todos los estados</option><option value="new">Nuevos</option><option value="contacted">Contactados</option><option value="follow_up">En seguimiento</option><option value="converted">Convertidos</option><option value="closed">Cerrados</option></select>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="leads-table">
+            <thead><tr><th>CLIENTE</th><th>INTERÉS</th><th>PRESUPUESTO</th><th>PAÍS</th><th>RECIBIDO</th><th>ESTADO</th><th></th></tr></thead>
+            <tbody id="leads-body"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-mark">⌕</div><h3>Aún no hay consultas</h3><p>Cuando alguien envíe el formulario del sitio, su solicitud aparecerá aquí.</p>
+          <a href="index.html#contacto">Ver el formulario público ↗</a>
+        </div>
+        <div class="empty-state" id="no-results" hidden><div class="empty-mark">⌕</div><h3>No encontramos coincidencias</h3><p>Probá otra búsqueda o ajustá los filtros.</p></div>
+      </section>
+      <p class="admin-data-note">Los datos personales se muestran solo a administradores autorizados. Tratá esta información de forma confidencial y utilizala únicamente para responder las consultas.</p>
+    </section>
+  </main>
+
+  <div class="lead-modal" id="lead-modal" hidden>
+    <button class="modal-backdrop" type="button" data-close-modal aria-label="Cerrar detalle"></button>
+    <section class="lead-detail" role="dialog" aria-modal="true" aria-labelledby="detail-name">
+      <div class="detail-header"><div><span class="detail-kicker">DETALLE DE CONSULTA</span><h2 id="detail-name"></h2></div><button class="detail-close" type="button" data-close-modal aria-label="Cerrar">×</button></div>
+      <div class="detail-grid" id="detail-grid"></div>
+      <div class="detail-description"><span>LO QUE BUSCA</span><p id="detail-notes"></p></div>
+      <div class="detail-footer"><span id="detail-consent"></span><a class="admin-button admin-button-dark" id="detail-whatsapp" target="_blank" rel="noopener noreferrer">Abrir WhatsApp ↗</a></div>
+    </section>
+  </div>
+</body>
+</html>

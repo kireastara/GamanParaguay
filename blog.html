@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102820">
+  <meta name="description" content="Noticias recientes sobre vivienda, financiamiento e infraestructura en Paraguay, con fuentes verificables.">
+  <title>Noticias inmobiliarias de Paraguay | Sur Capital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="blog.css">
+</head>
+<body class="blog-page">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Sur Capital, inicio">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-name">SUR<span>CAPITAL</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Navegación principal">
+      <a href="index.html#paraguay">Inversión en Paraguay</a>
+      <a href="index.html#rentabilidad">Rentabilidad</a>
+      <a href="index.html#equipo">Equipo</a>
+      <a href="index.html#servicios">Servicios</a>
+      <a href="blog.html" aria-current="page">Blog</a>
+      <a href="index.html#propiedades">Propiedades</a>
+    </nav>
+    <a class="header-link" href="index.html#contacto">Hablemos <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="news-hero">
+      <div class="news-hero-copy">
+        <span class="eyebrow">Actualidad · Paraguay</span>
+        <h1>Lo que está moviendo el mercado de <em>vivienda e inversión.</em></h1>
+        <p>Noticias recientes sobre vivienda, financiamiento e infraestructura. Cada nota enlaza a su fuente original para que puedas revisar los datos y su contexto.</p>
+        <div class="news-updated">Actualizado el <time datetime="2026-10-21">21 de octubre de 2026</time></div>
+      </div>
+      <div class="news-hero-visual" role="img" aria-label="Vista urbana moderna de Asunción">
+        <div class="news-hero-caption"><span>LECTURA CON CONTEXTO</span><strong>Fuentes originales, sin promesas de rentabilidad.</strong></div>
+      </div>
+    </section>
+
+    <section class="news-section" aria-labelledby="news-heading">
+      <div class="news-section-heading">
+        <div><span class="eyebrow">En el radar</span><h2 id="news-heading">Noticias recientes</h2></div>
+        <p>Información pública y periodística. Las condiciones de programas y proyectos pueden cambiar; verifica los detalles directamente con cada fuente.</p>
+      </div>
+
+      <div class="news-filters" role="group" aria-label="Filtrar noticias">
+        <button class="news-filter is-active" type="button" data-news-filter="all" aria-pressed="true">Todas</button>
+        <button class="news-filter" type="button" data-news-filter="vivienda" aria-pressed="false">Vivienda</button>
+        <button class="news-filter" type="button" data-news-filter="financiamiento" aria-pressed="false">Financiamiento</button>
+        <button class="news-filter" type="button" data-news-filter="infraestructura" aria-pressed="false">Infraestructura</button>
+      </div>
+
+      <div class="news-grid">
+        <article class="news-card news-card-featured" data-news-category="financiamiento">
+          <div class="news-card-image news-image-finance" role="img" aria-label="Viviendas de un barrio paraguayo"></div>
+          <div class="news-card-body">
+            <div class="news-card-meta"><span>Financiamiento · MUVH</span><time datetime="2026-10-19">19 oct 2026</time></div>
+            <h3>Che Róga Porã: el MUVH informa un caso de acceso a vivienda con tasa del 6,5%</h3>
+            <p>La publicación oficial describe una operación aprobada por G. 231 millones, a 290 meses, con cuota aproximada de G. 1.898.830. Es un caso reportado por el Ministerio; no representa una oferta universal ni garantiza elegibilidad.</p>
+            <a class="news-read-link" href="https://www.muvh.gov.py/blog/2026/una-familia-de-j-augusto-saldivar-accede-a-su-vivienda-propia-con-che-roga-pora.html" target="_blank" rel="noopener noreferrer">Leer la publicación del MUVH <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="news-card" data-news-category="infraestructura">
+          <div class="news-card-image news-image-infrastructure" role="img" aria-label="Obras de infraestructura urbana"></div>
+          <div class="news-card-body">
+            <div class="news-card-meta"><span>Infraestructura · Última Hora</span><time datetime="2026-10-20">20 oct 2026</time></div>
+            <h3>Foro Cavialpa: debate sobre inversión pública y presupuesto 2027</h3>
+            <p>La cobertura recoge el debate entre inversión en infraestructura y gasto social, además de la propuesta gremial de elevar la inversión en infraestructura. Es contexto macroeconómico, no una proyección directa de precios inmobiliarios.</p>
+            <a class="news-read-link" href="https://www.ultimahora.com/gobierno-se-debate-entre-gastos-sociales-y-la-inversion-en-infraestructura" target="_blank" rel="noopener noreferrer">Leer en Última Hora <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="news-card" data-news-category="vivienda">
+          <div class="news-card-image news-image-homes" role="img" aria-label="Viviendas nuevas en Paraguay"></div>
+          <div class="news-card-body">
+            <div class="news-card-meta"><span>Vivienda · MUVH</span><time datetime="2026-10-14">14 oct 2026</time></div>
+            <h3>Caaguazú: entrega de 163 viviendas a familias</h3>
+            <p>El Ministerio informó la entrega de viviendas en distintos distritos del departamento, en el marco de programas habitacionales públicos. La noticia da cuenta de política de vivienda social, no de unidades disponibles para inversión privada.</p>
+            <a class="news-read-link" href="https://www.muvh.gov.py/blog/2026/departamento-de-caaguazu-gobierno-del-paraguay-entrega-163-viviendas-a-familias.html" target="_blank" rel="noopener noreferrer">Leer la publicación del MUVH <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="news-card" data-news-category="financiamiento">
+          <div class="news-card-image news-image-program" role="img" aria-label="Edificios residenciales de Asunción"></div>
+          <div class="news-card-body">
+            <div class="news-card-meta"><span>Financiamiento · MUVH</span><time datetime="2026-10-07">7 oct 2026</time></div>
+            <h3>Che Róga Porã presenta nuevas metas para ampliar el acceso a la vivienda</h3>
+            <p>Según el MUVH, la cifra comunicada de 7.620 incluye créditos aprobados y solicitudes en análisis. La publicación también menciona entidades financieras adheridas y empleos vinculados al programa; consulta la nota para conocer el alcance de cada dato.</p>
+            <a class="news-read-link" href="https://www.muvh.gov.py/blog/2026/che-roga-pora-avanza-con-nuevos-objetivos-para-ampliar-el-acceso-a-la-vivienda.html" target="_blank" rel="noopener noreferrer">Leer la publicación del MUVH <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+      <p class="news-empty" hidden>No hay noticias en esta categoría por el momento.</p>
+    </section>
+
+    <section class="news-disclaimer">
+      <span class="eyebrow">Nota editorial</span>
+      <p>Sur Capital comparte enlaces y resúmenes informativos; no es la fuente de las noticias citadas. La información sobre programas públicos no equivale a una recomendación de inversión ni a una oferta de inmuebles. Verifica condiciones, disponibilidad, costos y documentación con las instituciones correspondientes antes de tomar decisiones.</p>
+    </section>
+    <section class="news-cta">
+      <div><span class="eyebrow">¿Analizando Paraguay?</span><h2>Conversemos sobre tu próximo paso.</h2><p>Un asesor puede ayudarte a revisar opciones y resolver tus dudas.</p></div>
+      <a class="button button-bright" href="index.html#contacto">Solicitar asesoría <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a class="brand footer-brand" href="index.html" aria-label="Sur Capital, inicio">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-name">SUR<span>CAPITAL</span></span>
+      </a>
+      <p>Información clara para invertir con criterio.</p>
+      <nav class="footer-links" aria-label="Navegación al pie">
+        <a href="index.html#servicios">Servicios</a><a href="blog.html">Blog</a><a href="index.html#propiedades">Propiedades</a>
+      </nav>
+      <a class="footer-top-link" href="index.html#contacto">Contactanos ↗</a>
+    </div>
+    <div class="footer-bottom"><span>© <span id="current-year">2026</span> Sur Capital</span><span>La información de esta página es editorial y no constituye asesoría financiera.</span></div>
+  </footer>
+  <script src="blog.js" defer></script>
+</body>
+</html>
