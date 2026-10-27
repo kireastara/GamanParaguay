@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a18">
+  <meta name="description" content="Vitrina demostrativa de proyectos inmobiliarios ficticios de Sur Capital en Paraguay.">
+  <title>Vitrina inmobiliaria — Sur Capital</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="proyectos.css">
+  <script src="proyectos-data.js" defer></script>
+  <script src="proyectos.js" defer></script>
+</head>
+<body class="showcase-page">
+  <header class="site-header showcase-header">
+    <a class="brand" href="index.html" aria-label="Sur Capital, inicio">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-name">SUR<span>CAPITAL</span></span>
+    </a>
+    <nav class="header-links" aria-label="Navegación">
+      <a href="index.html#propiedades">Volver al sitio</a>
+      <a href="vitrina-admin.html">Administrar vitrina ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="showcase-hero">
+      <div class="showcase-hero-content">
+        <p class="eyebrow">Sur Capital · Vitrina demostrativa</p>
+        <h1>Ideas para encontrar<br><em>tu próximo lugar.</em></h1>
+        <p>Explorá diez fichas de muestra entre edificios, lotes y nuevos desarrollos. Abrí cada proyecto para recorrer su galería de diez imágenes y consultar sus características.</p>
+      </div>
+    </section>
+    <aside class="showcase-warning">Todos los proyectos, nombres, ubicaciones, características y etapas que aparecen en esta vitrina son ficticios y se muestran únicamente como demostración de diseño. Las fotografías son ilustrativas y no corresponden necesariamente a los proyectos. No representan ofertas ni disponibilidad real.</aside>
+    <section class="showcase-main" aria-labelledby="showcase-title">
+      <div class="showcase-toolbar">
+        <div><p class="eyebrow">Edificios · Lotes · Nuevos proyectos</p><h2 id="showcase-title">Explorá la selección.</h2></div>
+        <span class="showcase-count" id="showcase-count" aria-live="polite"></span>
+      </div>
+      <div class="showcase-filters">
+        <label class="visually-hidden" for="showcase-search">Buscar por proyecto o zona</label>
+        <input class="showcase-search" id="showcase-search" type="search" placeholder="Buscar por nombre o zona...">
+        <label class="visually-hidden" for="showcase-type">Filtrar por tipo de proyecto</label>
+        <select class="showcase-select" id="showcase-type">
+          <option value="">Todos los tipos</option>
+          <option>Edificio residencial</option>
+          <option>Proyecto mixto</option>
+          <option>Lotes</option>
+          <option>Proyecto nuevo</option>
+        </select>
+      </div>
+      <div class="showcase-grid" id="showcase-grid" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="showcase-footer">Vitrina de demostración de Sur Capital. Las imágenes son referenciales; los proyectos y sus datos son ficticios. La información no constituye oferta ni asesoramiento financiero, legal o tributario.</footer>
+  <section class="showcase-modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
+    <div class="showcase-modal-panel">
+      <div class="showcase-gallery">
+        <img id="gallery-image" alt="">
+        <button class="showcase-gallery-close" type="button" data-close-project aria-label="Cerrar galería">×</button>
+        <div class="showcase-gallery-nav">
+          <button type="button" id="gallery-prev" aria-label="Fotografía anterior">‹</button>
+          <button type="button" id="gallery-next" aria-label="Fotografía siguiente">›</button>
+        </div>
+        <span class="showcase-gallery-index" id="gallery-index"></span>
+      </div>
+      <div class="showcase-detail">
+        <p class="eyebrow" id="detail-kicker"></p>
+        <h2 id="detail-title"></h2>
+        <p class="showcase-detail-copy" id="detail-description"></p>
+        <div class="showcase-detail-list" id="detail-facts"></div>
+        <h3>Características ilustrativas</h3>
+        <p class="showcase-detail-amenities" id="detail-amenities"></p>
+        <p class="showcase-detail-notice">Ficha ficticia de demostración. Verificá documentación, características, disponibilidad, costos y condiciones con los profesionales y responsables correspondientes antes de tomar decisiones.</p>
+        <a class="text-link" href="index.html#contacto">Hablar con Sur Capital <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

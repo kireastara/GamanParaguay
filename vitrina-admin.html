@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a18">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Editor local de la vitrina demostrativa de Sur Capital.">
+  <title>Editor de vitrina — Sur Capital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="proyectos.css">
+  <link rel="stylesheet" href="vitrina-admin.css">
+  <script src="proyectos-data.js" defer></script>
+  <script src="vitrina-admin.js" defer></script>
+</head>
+<body class="showcase-page">
+  <header class="site-header showcase-header">
+    <a class="brand" href="index.html" aria-label="Sur Capital, inicio">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-name">SUR<span>CAPITAL</span></span>
+    </a>
+    <nav class="header-links" aria-label="Navegación">
+      <a href="proyectos.html">Ver vitrina ↗</a>
+      <a href="index.html">Volver al sitio</a>
+    </nav>
+  </header>
+  <main class="showcase-admin-main">
+    <section class="showcase-admin-login" id="admin-access">
+      <p class="eyebrow">Sur Capital · Editor local</p>
+      <h1 id="access-title">Configurar acceso<em>.</em></h1>
+      <p id="access-description">Crea el acceso local de este navegador antes de editar la vitrina.</p>
+      <div class="showcase-admin-warning"><strong>Prototipo local:</strong> el acceso y los proyectos se guardan en este navegador. No es autenticación segura ni sincroniza cambios con otros visitantes. No publiques esta versión como panel real.</div>
+      <form id="setup-form" hidden>
+        <label>Usuario local<input name="username" type="text" minlength="3" maxlength="40" autocomplete="username" value="Administrador1" required></label>
+        <label>Crear contraseña local<input name="password" type="password" minlength="8" autocomplete="new-password" required></label>
+        <label>Confirmar contraseña<input name="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></label>
+        <button class="button button-dark" type="submit">Guardar acceso local</button>
+      </form>
+      <form id="login-form" hidden>
+        <label>Usuario<input name="username" type="text" autocomplete="username" required></label>
+        <label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="button button-dark" type="submit">Ingresar al editor</button>
+      </form>
+      <p class="showcase-admin-message" id="access-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="showcase-admin-panel" id="editor-panel" hidden>
+      <div class="showcase-admin-heading">
+        <div><p class="eyebrow">Vitrina demostrativa</p><h1>Administrar proyectos<em>.</em></h1><p>Los cambios se guardan únicamente en este navegador.</p></div>
+        <div class="showcase-admin-actions">
+          <a class="showcase-admin-button" href="proyectos.html">Ver vitrina ↗</a>
+          <button class="showcase-admin-button" id="reset-projects" type="button">Restaurar proyectos iniciales</button>
+          <button class="showcase-admin-button showcase-admin-logout" id="logout" type="button">Cerrar sesión</button>
+        </div>
+      </div>
+      <div class="showcase-admin-message" id="editor-message" role="status" aria-live="polite"></div>
+      <div class="showcase-admin-projects" id="admin-project-list"></div>
+      <form class="showcase-project-form" id="project-form" hidden>
+        <h2 id="form-title">Editar proyecto</h2>
+        <input name="id" type="hidden">
+        <div class="showcase-form-grid">
+          <label>Nombre del proyecto<input name="title" maxlength="100" required></label>
+          <label>Tipo
+            <select name="type" required>
+              <option>Edificio residencial</option><option>Proyecto mixto</option><option>Lotes</option><option>Proyecto nuevo</option>
+            </select>
+          </label>
+          <label>Zona / ciudad<input name="zone" maxlength="100" required></label>
+          <label>Etapa<input name="stage" maxlength="100" required></label>
+          <label>Tipología / unidades<input name="units" maxlength="100" required></label>
+          <label>Superficie orientativa<input name="area" maxlength="100" required></label>
+          <label>Precio / referencia<input name="price" maxlength="100" required></label>
+          <label class="showcase-form-wide">Descripción<textarea name="description" rows="3" maxlength="600" required></textarea></label>
+          <label class="showcase-form-wide">Características ilustrativas<textarea name="amenities" rows="3" maxlength="400" required></textarea></label>
+          <label class="showcase-form-wide">Diez URLs de fotografías (una por línea)<textarea name="images" rows="10" required></textarea><small>La vitrina solicita 10 imágenes por proyecto. Usá URLs https:// de imágenes ilustrativas que tengas derecho a publicar.</small></label>
+        </div>
+        <div class="showcase-form-actions">
+          <button class="admin-button admin-button-dark" type="submit">Guardar proyecto</button>
+          <button class="admin-button admin-button-light" id="cancel-edit" type="button">Cancelar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
