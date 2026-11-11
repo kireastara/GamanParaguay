@@ -17,7 +17,7 @@ El formulario público y el panel de administración usan Supabase para comparti
 5. Copia la Project URL y la clave pública (anon/publishable) desde la configuración de API del proyecto y pégalas en `supabase-config.js`:
 
    ```js
-   window.SURCAPITAL_SUPABASE = {
+   window.GAMAOAK_SUPABASE = {
      url: "https://TU-PROYECTO.supabase.co",
      anonKey: "TU-CLAVE-PUBLICA"
    };

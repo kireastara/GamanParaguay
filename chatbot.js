@@ -13,43 +13,43 @@ if (chatPanel && chatLauncher && chatClose && chatMessages && chatForm && chatIn
 
   const answers = [
     {
-      matches: /\b(alquiler|renta|arrendar)\b/,
+      matches: /\b(alquiler|renta|arrendar|rent|rental|lease|aluguel|locação|locacao)\b/,
       text: "Te acompañamos en la búsqueda y evaluación de opciones para renta. Revisamos el objetivo, presupuesto, ubicación y gastos; los ingresos y la ocupación dependen de cada inmueble y no están garantizados.",
       link: "Conocer nuestros servicios",
       href: "index.html#servicios"
     },
     {
-      matches: /\b(propiedad|propiedades|inmueble|inmuebles|disponibilidad|disponible|proyecto|proyectos)\b/,
+      matches: /\b(propiedad|propiedades|inmueble|inmuebles|disponibilidad|disponible|proyecto|proyectos|property|properties|real estate|available|project|projects|imóvel|imoveis|propriedade|propriedades|disponível|disponivel|projeto|projetos)\b/,
       text: "La web muestra ejemplos y enlaces de referencia, no un inventario actualizado. Precios, características y disponibilidad deben confirmarse para cada opción con un asesor.",
       link: "Consultar opciones",
       href: "index.html#contacto"
     },
     {
-      matches: /\b(rentabilidad|rendimiento|retorno|ganancia|rentable|yield)\b/,
+      matches: /\b(rentabilidad|rendimiento|retorno|ganancia|rentable|yield|return|returns|profit|rentabilidade|rendimento|retorno)\b/,
       text: "La calculadora del sitio estima renta bruta usando los valores que ingreses. No incluye impuestos, vacancia, expensas, mantenimiento ni otros costos, y no es una proyección ni una garantía.",
       link: "Abrir calculadora",
       href: "index.html#rentabilidad"
     },
     {
-      matches: /\b(servicio|servicios|asesoria|acompanamiento|compra|comprar|venta|administracion|residencia|fiscal|legal|tributari[oa]s?|invertir|inversion|inversiones)\b/,
+      matches: /\b(servicio|servicios|asesoria|acompanamiento|compra|comprar|venta|administracion|residencia|fiscal|legal|tributari[oa]s?|invertir|inversion|inversiones|service|services|advice|support|buy|purchase|sale|management|invest|investment|investments|serviço|servico|serviços|servicos|consultoria|acompanhamento|comprar|venda|administração|administracao|investir|investimento|investimentos)\b/,
       text: "Ofrecemos asesoría y búsqueda, acompañamiento en compra/venta, administración de alquileres, orientación para conectar con especialistas y evaluación de escenarios. La asesoría legal y tributaria corresponde a profesionales independientes.",
       link: "Ver todos los servicios",
       href: "index.html#servicios"
     },
     {
-      matches: /\b(contacto|contactar|hablar|conversar|persona|humano|asesor|whatsapp|consulta)\b/,
+      matches: /\b(contacto|contactar|hablar|conversar|persona|humano|asesor|whatsapp|consulta|contact|talk|speak|person|human|advisor|inquiry|contacto|falar|pessoa|consultor|consulta)\b/,
       text: "Podés dejar tus datos y preferencias en el formulario. El equipo podrá contactarte para responder tu consulta.",
       link: "Ir al formulario",
       href: "index.html#contacto"
     },
     {
-      matches: /\b(paraguay|asuncion|zona|ubicacion|barrio)\b/,
+      matches: /\b(paraguay|asuncion|zona|ubicacion|barrio|location|area|neighborhood|paraguai|assuncao|região|regiao|localização|localizacao|bairro)\b/,
       text: "Nos enfocamos en Asunción y alrededores. La ubicación, conectividad, servicios y demanda son factores que conviene revisar para cada propiedad; no garantizamos resultados de inversión.",
       link: "Conocer Paraguay",
       href: "index.html#paraguay"
     },
     {
-      matches: /\b(presupuesto|precio|precios|costo|costos|usd|dolar|dolares)\b/,
+      matches: /\b(presupuesto|precio|precios|costo|costos|usd|dolar|dolares|budget|price|prices|cost|costs|dollar|dollars|orçamento|orcamento|preço|preco|preços|precos|custo|custos)\b/,
       text: "Los precios y costos dependen del inmueble y deben confirmarse directamente; la web no publica una lista de precios vigente. Si compartís un rango aproximado, el equipo puede orientarte.",
       link: "Compartir mi búsqueda",
       href: "index.html#contacto"
@@ -59,14 +59,16 @@ if (chatPanel && chatLauncher && chatClose && chatMessages && chatForm && chatIn
   function addMessage(text, sender, link) {
     const message = document.createElement("p");
     message.className = `chat-message chat-message-${sender}`;
-    message.textContent = text;
+    message.textContent = sender === "bot" && window.gamaOakTranslate ? window.gamaOakTranslate(text) : text;
     chatMessages.append(message);
 
     if (link) {
       const anchor = document.createElement("a");
       anchor.className = "chat-message-link";
       anchor.href = link.href;
-      anchor.textContent = link.label;
+      anchor.textContent = sender === "bot" && window.gamaOakTranslate
+        ? window.gamaOakTranslate(link.label)
+        : link.label;
       chatMessages.append(anchor);
     }
     chatMessages.scrollTop = chatMessages.scrollHeight;
@@ -95,7 +97,8 @@ if (chatPanel && chatLauncher && chatClose && chatMessages && chatForm && chatIn
   function setChatOpen(isOpen) {
     chatPanel.hidden = !isOpen;
     chatLauncher.setAttribute("aria-expanded", String(isOpen));
-    chatLauncher.setAttribute("aria-label", isOpen ? "Cerrar asistente virtual" : "Abrir asistente virtual");
+    const label = isOpen ? "Cerrar asistente virtual" : "Abrir asistente virtual";
+    chatLauncher.setAttribute("aria-label", window.gamaOakTranslate ? window.gamaOakTranslate(label) : label);
     if (isOpen) chatInput.focus();
     else chatLauncher.focus();
   }

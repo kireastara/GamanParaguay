@@ -1,4 +1,4 @@
-const config = window.SURCAPITAL_SUPABASE;
+const config = window.GAMAOAK_SUPABASE;
 const loginPanel = document.querySelector("#login-panel");
 const dashboard = document.querySelector("#dashboard");
 const loginForm = document.querySelector("#login-form");
@@ -250,7 +250,7 @@ function openLeadDetails(id) {
   document.querySelector("#detail-consent").textContent =
     `Consentimiento registrado · ${formatDate(lead.consent_at)}`;
   document.querySelector("#detail-whatsapp").href =
-    `https://wa.me/${String(lead.phone).replace(/\D/g, "")}?text=${encodeURIComponent("Hola " + lead.full_name + ", te contacto de Sur Capital para responder tu consulta inmobiliaria.")}`;
+    `https://wa.me/${String(lead.phone).replace(/\D/g, "")}?text=${encodeURIComponent("Hola " + lead.full_name + ", te contacto de Gama Oak para responder tu consulta inmobiliaria.")}`;
   leadModal.hidden = false;
   document.querySelector(".detail-close").focus();
 }

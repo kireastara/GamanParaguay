@@ -14,7 +14,7 @@
 
   function loadProjects() {
     const saved = localStorage.getItem(storageKey);
-    if (saved === null) return window.SURCAPITAL_DEMO_PROJECTS.map(project => ({ ...project, images: [...project.images] }));
+    if (saved === null) return window.GAMAOAK_DEMO_PROJECTS.map(project => ({ ...project, images: [...project.images] }));
     try {
       const parsed = JSON.parse(saved);
       if (!Array.isArray(parsed) || parsed.some(project => !project || !Array.isArray(project.images))) {

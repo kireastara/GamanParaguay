@@ -21,7 +21,7 @@
   }
 
   function cloneSeedProjects() {
-    return window.SURCAPITAL_DEMO_PROJECTS.map(project => ({ ...project, images: [...project.images] }));
+    return window.GAMAOAK_DEMO_PROJECTS.map(project => ({ ...project, images: [...project.images] }));
   }
 
   function loadProjects() {

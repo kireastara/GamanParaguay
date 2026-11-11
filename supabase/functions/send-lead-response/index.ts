@@ -178,13 +178,13 @@ function buildEmail(
     }).join("")}</ul>`
     : `<p>${escapeHtml(projectText)}</p>`;
 
-  const html = `<!doctype html><html lang="es"><body style="font-family:Arial,sans-serif;color:#24332b;line-height:1.6"><p>Hola ${escapeHtml(greetingName)}:</p><p>Gracias por contactar a Sur Capital. Recibimos tu consulta y revisamos la información de proyectos aprobada disponible.</p>${
+  const html = `<!doctype html><html lang="es"><body style="font-family:Arial,sans-serif;color:#24332b;line-height:1.6"><p>Hola ${escapeHtml(greetingName)}:</p><p>Gracias por contactar a Gama Oak. Recibimos tu consulta y revisamos la información de proyectos aprobada disponible.</p>${
     projects.length
       ? `<p><strong>Información que podría interesarte:</strong></p>${projectHtml}`
       : projectHtml
   }<p><strong>Tu interés:</strong> ${escapeHtml(lead.interest)}<br><strong>Presupuesto indicado:</strong> ${
     escapeHtml(lead.budget)
-  }<br><strong>Plazo estimado:</strong> ${escapeHtml(lead.timeline)}</p><p>La disponibilidad, precios, condiciones y cualquier rendimiento deben confirmarse con el desarrollador y un asesor. La información de este correo no constituye una promesa de rentabilidad.</p><p>Un asesor de Sur Capital dará seguimiento a tu consulta.</p><p>Saludos,<br>Equipo Sur Capital</p></body></html>`;
+  }<br><strong>Plazo estimado:</strong> ${escapeHtml(lead.timeline)}</p><p>La disponibilidad, precios, condiciones y cualquier rendimiento deben confirmarse con el desarrollador y un asesor. La información de este correo no constituye una promesa de rentabilidad.</p><p>Un asesor de Gama Oak dará seguimiento a tu consulta.</p><p>Saludos,<br>Equipo Gama Oak</p></body></html>`;
 
   return { html };
 }
@@ -221,7 +221,7 @@ async function sendGmailMessage(
   }
 
   const message = [
-    `From: Sur Capital <${sender}>`,
+    `From: Gama Oak <${sender}>`,
     `To: ${to}`,
     "Subject: Tu consulta inmobiliaria en Paraguay",
     "MIME-Version: 1.0",

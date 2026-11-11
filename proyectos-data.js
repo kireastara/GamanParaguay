@@ -49,7 +49,7 @@
     ["Horizonte Central", "Proyecto nuevo", "Centro de Asunción", "Conceptual", "1–3 dormitorios y locales", "42–165 m²", "Desarrollo urbano ficticio para ilustrar cómo se presenta una combinación de viviendas y locales en una ficha inmobiliaria.", "Patio común, accesos diferenciados y espacios flexibles en el concepto.", buildingPhotos]
   ];
 
-  window.SURCAPITAL_DEMO_PROJECTS = definitions.map((definition, index) => {
+  window.GAMAOAK_DEMO_PROJECTS = definitions.map((definition, index) => {
     const [title, type, zone, stage, units, area, description, amenities, photos] = definition;
     return {
       id: `sc-demo-${String(index + 1).padStart(2, "0")}`,
