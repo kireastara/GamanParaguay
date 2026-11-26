@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="vendor/react/react.production.min.js"></script>
+<script src="vendor/react/react-dom.production.min.js"></script>
+<script src="./support.js?v=eras2"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel de gestión · Gaman Oak</title>
+  <link rel="icon" type="image/svg+xml" href="assets/aquaterra-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="_ds/organic-da957c01-6e51-46d7-b9d5-5aebaf52fbd9/styles.css?v=12">
+  <link rel="stylesheet" href="aq-theme-11.css">
+  <script src="_ds/organic-da957c01-6e51-46d7-b9d5-5aebaf52fbd9/_ds_bundle.js?v=12"></script>
+  <script src="aq-config.js"></script>
+  <script src="aq-admin-api.js?v=13"></script>
+  <style>
+    body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+    a{color:var(--color-gold-deep)} a:hover{color:var(--color-text)}
+    *{box-sizing:border-box}
+    /* Moldes de carga (skeleton) y barra de progreso */
+    .adm-sk{position:relative;overflow:hidden;background:color-mix(in srgb,var(--color-text) 8%,transparent);border-radius:14px}
+    .adm-sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--color-text) 7%,transparent),transparent);animation:adm-shim 1.4s ease-in-out infinite}
+    @keyframes adm-shim{to{transform:translateX(100%)}}
+    .adm-bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:999;overflow:hidden;background:transparent}
+    .adm-bar::before{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,#a8740f,#f7c548);animation:adm-bar 1.1s ease-in-out infinite}
+    @keyframes adm-bar{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+    @media (prefers-reduced-motion: reduce){.adm-sk::after,.adm-bar::before{animation:none}}
+    input,select,textarea,button{font:inherit}
+    :focus-visible{outline:2px solid var(--color-gold);outline-offset:2px}
+    @media (max-width: 899px){[data-adm-side]{display:none!important}[data-adm-top]{display:flex!important}[data-adm-main]{padding:16px 14px 80px!important}[data-adm-drawer]{width:100%!important;max-width:none!important}}
+  </style>
+</helmet>
+<div style="min-height:100vh;background:var(--color-bg);color:var(--color-text)">
+
+<sc-if value="{{ loading }}" hint-placeholder-val="{{ true }}">
+  <div style="min-height:100vh;display:flex;background:var(--color-bg)">
+    <div aria-hidden="true" data-adm-side="" style="flex:none;width:250px;padding:22px 16px;display:flex;flex-direction:column;gap:12px;border-right:1px solid var(--color-divider)"><div class="adm-sk" style="height:44px;width:70%;border-radius:10px"></div><div style="height:8px"></div><div class="adm-sk" style="height:40px;border-radius:999px"></div><div class="adm-sk" style="height:40px;border-radius:999px"></div><div class="adm-sk" style="height:40px;border-radius:999px"></div><div class="adm-sk" style="height:40px;border-radius:999px"></div><div class="adm-sk" style="height:40px;border-radius:999px"></div></div>
+    <div style="flex:1;padding:28px clamp(18px,3vw,40px)"><div class="adm-bar" role="progressbar" aria-label="Cargando"></div>
+    <div aria-hidden="true" style="display:flex;flex-direction:column;gap:22px">
+      <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><div style="display:flex;flex-direction:column;gap:10px"><div class="adm-sk" style="width:140px;height:12px;border-radius:6px"></div><div class="adm-sk" style="width:240px;height:38px;border-radius:10px"></div></div><div style="display:flex;gap:10px"><div class="adm-sk" style="width:200px;height:44px;border-radius:999px"></div><div class="adm-sk" style="width:120px;height:44px;border-radius:999px"></div></div></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px"><div class="adm-sk" style="height:110px"></div><div class="adm-sk" style="height:110px"></div><div class="adm-sk" style="height:110px"></div><div class="adm-sk" style="height:110px"></div><div class="adm-sk" style="height:110px"></div><div class="adm-sk" style="height:110px"></div></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px"><div class="adm-sk" style="height:280px"></div><div class="adm-sk" style="height:280px"></div></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px"><div class="adm-sk" style="height:220px"></div><div class="adm-sk" style="height:220px"></div></div>
+    </div></div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ showMfa }}" hint-placeholder-val="{{ false }}">
+  <div style="min-height:100vh;display:grid;place-items:center;padding:24px">
+    <form onSubmit="{{ onMfa }}" style="width:min(420px,100%);display:flex;flex-direction:column;gap:16px;padding:32px;border-radius:20px;background:var(--color-surface);border:1px solid var(--color-divider);box-shadow:var(--shadow-lg)">
+      <h1 style="margin:0;font-size:24px;line-height:1.2">Verificación en dos pasos</h1>
+      <p style="margin:0;font-size:15px;line-height:1.5;color:var(--color-neutral-700)">Escribe el código de 6 dígitos que muestra tu app de autenticación (Google Authenticator, Authy, 1Password…).</p>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">Código<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxLength="7" required="" style="min-height:52px;padding:0 16px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-bg);color:var(--color-text);font:inherit;font-size:22px;letter-spacing:.3em;text-align:center"></label>
+      <sc-if value="{{ loginErr }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:0;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,#d4483b 14%,transparent);font-size:14px;font-weight:600">{{ loginErr }}</p></sc-if>
+      <button type="submit" disabled="{{ busy }}" style="min-height:50px;border:0;border-radius:999px;background:var(--color-gold);color:#16130e;font-size:16px;font-weight:800;cursor:pointer">Verificar</button>
+    </form>
+  </div>
+</sc-if>
+
+<sc-if value="{{ showLogin }}" hint-placeholder-val="{{ false }}">
+  <div style="min-height:100vh;display:grid;place-items:center;padding:24px">
+    <form onSubmit="{{ onLogin }}" style="width:min(420px,100%);display:flex;flex-direction:column;gap:16px;padding:32px;border-radius:20px;background:var(--color-surface);border:1px solid var(--color-divider);box-shadow:var(--shadow-lg)">
+      <div style="display:flex;align-items:center;gap:12px"><img src="assets/aquaterra-icon.svg" alt="" width="44" height="44"><div style="display:flex;flex-direction:column;line-height:1.1"><span style="font-size:22px;font-weight:800">Gaman Oak</span><span style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700;color:var(--color-gold-deep)">Panel de gestión</span></div></div>
+      <h1 style="margin:8px 0 0;font-size:26px;line-height:1.15">Inicia sesión</h1>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">Correo electrónico<input name="email" type="email" autocomplete="username" required="" style="min-height:48px;padding:0 16px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-bg);color:var(--color-text);font-size:16px"></label>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">Contraseña<input name="password" type="password" autocomplete="current-password" required="" style="min-height:48px;padding:0 16px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-bg);color:var(--color-text);font-size:16px"></label>
+      <sc-if value="{{ loginErr }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:0;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,#d4483b 14%,transparent);color:var(--color-text);font-size:14px;font-weight:600">{{ loginErr }}</p></sc-if>
+      <button type="submit" disabled="{{ busy }}" style="min-height:50px;border:0;border-radius:999px;background:var(--color-gold);color:#16130e;font-size:16px;font-weight:800;cursor:pointer">Entrar</button>
+      <sc-if value="{{ live }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ onReset }}" style="border:0;background:none;color:var(--color-neutral-700);font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer">¿Has olvidado la contraseña?</button></sc-if>
+      <sc-if value="{{ demoMode }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:13px;line-height:1.5;color:var(--color-neutral-700)">Modo demostración (sin base de datos conectada). Prueba con <b>admin@demo.local</b> o <b>asesor@demo.local</b> · contraseña <b>demo1234</b>.</p></sc-if>
+    </form>
+  </div>
+</sc-if>
+
+<sc-if value="{{ showApp }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;min-height:100vh">
+  <aside data-adm-side="" style="flex:none;width:248px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px;padding:22px 14px;border-right:1px solid var(--color-divider);background:var(--color-surface)">
+    <div style="display:flex;align-items:center;gap:10px;padding:0 8px 18px"><img src="assets/aquaterra-icon.svg" alt="" width="36" height="36"><div style="display:flex;flex-direction:column;line-height:1.1"><span style="font-size:18px;font-weight:800">Gaman Oak</span><span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;color:var(--color-gold-deep)">Panel</span></div></div>
+    <sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
+      <button type="button" data-v="{{ n.k }}" onClick="{{ go }}" aria-current="{{ n.cur }}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:{{ n.bg }};color:{{ n.fg }};font-size:15px;font-weight:700;text-align:left;cursor:pointer">{{ n.l }}<sc-if value="{{ n.badge }}"><span style="min-width:24px;height:22px;padding:0 7px;border-radius:999px;background:var(--color-gold);color:#16130e;font-size:12px;font-weight:800;display:grid;place-items:center">{{ n.badge }}</span></sc-if></button>
+    </sc-for>
+    <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;background:var(--color-bg);border:1px solid var(--color-divider)">
+      <div style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:800;font-size:15px">{{ meName }}</span><span style="font-size:12px;color:var(--color-neutral-700)">{{ meEmail }}</span></div>
+      <span style="align-self:flex-start;padding:3px 10px;border-radius:999px;background:var(--color-gold);color:#16130e;font-size:12px;font-weight:800">{{ meRole }}</span>
+      <div style="display:flex;gap:6px"><button type="button" onClick="{{ toggleMode }}" style="flex:1;min-height:38px;border-radius:999px;border:1px solid var(--color-divider);background:transparent;color:var(--color-text);font-size:13px;font-weight:700;cursor:pointer">{{ modeLbl }}</button><button type="button" onClick="{{ logout }}" style="flex:1;min-height:38px;border-radius:999px;border:1px solid var(--color-divider);background:transparent;color:var(--color-text);font-size:13px;font-weight:700;cursor:pointer">Salir</button></div>
+    </div>
+  </aside>
+
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div data-adm-top="" style="display:none;position:sticky;top:0;z-index:20;flex-direction:column;gap:10px;padding:12px 14px;background:var(--color-surface);border-bottom:1px solid var(--color-divider)">
+      <div style="display:flex;align-items:center;gap:10px"><img src="assets/aquaterra-icon.svg" alt="" width="32" height="32"><span style="font-weight:800;font-size:17px;flex:1">Panel · {{ meRole }}</span><button type="button" onClick="{{ toggleMode }}" style="min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--color-divider);background:transparent;color:var(--color-text);font-size:13px;font-weight:700">{{ modeLbl }}</button><button type="button" onClick="{{ logout }}" style="min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--color-divider);background:transparent;color:var(--color-text);font-size:13px;font-weight:700">Salir</button></div>
+      <div style="display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px">
+        <sc-for list="{{ nav }}" as="n" hint-placeholder-count="5"><button type="button" data-v="{{ n.k }}" onClick="{{ go }}" style="flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--color-divider);background:{{ n.bg }};color:{{ n.fg }};font-size:14px;font-weight:700;white-space:nowrap">{{ n.l }}</button></sc-for>
+      </div>
+    </div>
+
+    <main data-adm-main="" style="flex:1;padding:28px clamp(18px,3vw,40px) 60px;display:flex;flex-direction:column;gap:22px;max-width:1400px;width:100%">
+    <sc-if value="{{ dataLoading }}" hint-placeholder-val="{{ false }}"><div class="adm-bar" role="progressbar" aria-label="Cargando"></div>
+    <div aria-hidden="true" style="display:flex;flex-direction:column;gap:22px">
+      <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><div style="display:flex;flex-direction:column;gap:10px"><div class="adm-sk" style="width:140px;height:12px;border-radius:6px"></div><div class="adm-sk" style="width:240px;height:38px;border-radius:10px"></div></div><div style="display:flex;gap:10px"><div class="adm-sk" style="width:200px;height:44px;border-radius:999px"></div><div class="adm-sk" style="width:120px;height:44px;border-radius:999px"></div></div></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px"><div class="adm-sk" style="height:110px"></div><div class="adm-sk" style="height:110px"></div><div class="adm-sk" style="height:110px"></div><div class="adm-sk" style="height:110px"></div><div class="adm-sk" style="height:110px"></div><div class="adm-sk" style="height:110px"></div></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px"><div class="adm-sk" style="height:280px"></div><div class="adm-sk" style="height:280px"></div></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px"><div class="adm-sk" style="height:220px"></div><div class="adm-sk" style="height:220px"></div></div>
+    </div></sc-if>
+    <sc-if value="{{ dataReady }}" hint-placeholder-val="{{ true }}"><div style="display:contents">
+      <header style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px">
+        <div style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;color:var(--color-gold-deep)">{{ modeTag }}</span><h1 style="margin:0;font-size:clamp(26px,3vw,34px);line-height:1.1">{{ viewTitle }}</h1></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <sc-if value="{{ showRange }}" hint-placeholder-val="{{ true }}"><div role="group" aria-label="Periodo" style="display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--color-surface);border:1px solid var(--color-divider)"><sc-for list="{{ ranges }}" as="r" hint-placeholder-count="3"><button type="button" data-r="{{ r.k }}" onClick="{{ setRange }}" aria-pressed="{{ r.on }}" style="min-height:34px;padding:0 14px;border:0;border-radius:999px;background:{{ r.bg }};color:{{ r.fg }};font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer">{{ r.l }}</button></sc-for></div></sc-if>
+          <button type="button" onClick="{{ load }}" style="min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);color:var(--color-text);font-size:14px;font-weight:700;cursor:pointer">{{ refreshLbl }}</button>
+          <sc-if value="{{ showExport }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ exportCsv }}" style="min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);color:var(--color-text);font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer">Exportar CSV</button></sc-if>
+          <sc-if value="{{ canCreate }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ openNew }}" style="min-height:42px;padding:0 18px;border-radius:999px;border:0;background:var(--color-gold);color:#16130e;font-size:14px;font-weight:800;white-space:nowrap;cursor:pointer">+ Nuevo lead</button></sc-if>
+        </div>
+      </header>
+      <sc-if value="{{ err }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:0;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,#d4483b 14%,transparent);font-weight:600">{{ err }}</p></sc-if>
+
+      <sc-if value="{{ v.resumen }}" hint-placeholder-val="{{ true }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">
+          <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="6"><div style="display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:16px;background:var(--color-surface);border:1px solid var(--color-divider)"><span style="font-size:13px;font-weight:700;color:var(--color-neutral-700)">{{ k.l }}</span><span style="font-size:30px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums">{{ k.v }}</span><span style="font-size:12px;color:var(--color-neutral-600)">{{ k.s }}</span></div></sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px">
+          <section style="padding:20px;border-radius:16px;background:var(--color-surface);border:1px solid var(--color-divider);display:flex;flex-direction:column;gap:14px">
+            <h2 style="margin:0;font-size:18px">Leads recibidos · {{ dayTitle }}</h2>
+            <div style="height:180px;display:flex;align-items:flex-end;gap:3px">
+              <sc-for list="{{ byDay }}" as="d" hint-placeholder-count="30"><div title="{{ d.t }}" style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;height:100%"><div style="height:{{ d.h }};min-height:2px;border-radius:6px 6px 2px 2px;background:var(--color-gold)"></div></div></sc-for>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--color-neutral-600)"><span>{{ dayFrom }}</span><span>Hoy</span></div>
+          </section>
+          <section style="padding:20px;border-radius:16px;background:var(--color-surface);border:1px solid var(--color-divider);display:flex;flex-direction:column;gap:14px">
+            <h2 style="margin:0;font-size:18px">Por estado</h2>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:24px">
+              <div style="position:relative;width:160px;height:160px;border-radius:50%;background:{{ donut }}"><div style="position:absolute;inset:26px;border-radius:50%;background:var(--color-surface);display:grid;place-items:center;text-align:center"><span style="display:flex;flex-direction:column"><span style="font-size:28px;font-weight:800">{{ totalRange }}</span><span style="font-size:12px;color:var(--color-neutral-700)">leads</span></span></div></div>
+              <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;flex:1;min-width:180px"><sc-for list="{{ byStatus }}" as="s" hint-placeholder-count="5"><li style="display:flex;align-items:center;gap:10px;font-size:14px"><span style="width:12px;height:12px;border-radius:50%;background:{{ s.c }}"></span><span style="flex:1;font-weight:600">{{ s.l }}</span><span style="font-weight:800;font-variant-numeric:tabular-nums">{{ s.n }}</span><span style="width:44px;text-align:right;color:var(--color-neutral-600);font-size:13px">{{ s.p }}</span></li></sc-for></ul>
+            </div>
+          </section>
+          <section style="padding:20px;border-radius:16px;background:var(--color-surface);border:1px solid var(--color-divider);display:flex;flex-direction:column;gap:12px">
+            <h2 style="margin:0;font-size:18px">Embudo de conversión</h2>
+            <sc-for list="{{ funnel }}" as="f" hint-placeholder-count="5"><div style="display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700"><span>{{ f.l }}</span><span>{{ f.n }} · {{ f.p }}</span></div><div style="height:12px;border-radius:999px;background:var(--color-bg);overflow:hidden"><div style="height:100%;width:{{ f.w }};border-radius:999px;background:{{ f.c }}"></div></div></div></sc-for>
+          </section>
+          <section style="padding:20px;border-radius:16px;background:var(--color-surface);border:1px solid var(--color-divider);display:flex;flex-direction:column;gap:12px">
+            <h2 style="margin:0;font-size:18px">Motivo de contacto</h2>
+            <sc-for list="{{ byKind }}" as="f" hint-placeholder-count="5"><div style="display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700"><span>{{ f.l }}</span><span>{{ f.n }}</span></div><div style="height:12px;border-radius:999px;background:var(--color-bg);overflow:hidden"><div style="height:100%;width:{{ f.w }};border-radius:999px;background:var(--color-gold-deep)"></div></div></div></sc-for>
+          </section>
+        </div>
+        <section style="padding:20px;border-radius:16px;background:var(--color-surface);border:1px solid var(--color-divider);display:flex;flex-direction:column;gap:12px;overflow-x:auto">
+          <h2 style="margin:0;font-size:18px">Rendimiento por asesor</h2>
+          <table style="width:100%;min-width:560px;border-collapse:collapse;font-size:14px">
+            <thead><tr><th style="text-align:left;padding:10px;border-bottom:1px solid var(--color-divider);font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-neutral-700)">Asesor</th><th style="text-align:right;padding:10px;border-bottom:1px solid var(--color-divider);font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-neutral-700)">Asignados</th><th style="text-align:right;padding:10px;border-bottom:1px solid var(--color-divider);font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-neutral-700)">Abiertos</th><th style="text-align:right;padding:10px;border-bottom:1px solid var(--color-divider);font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-neutral-700)">Cerrados</th><th style="text-align:right;padding:10px;border-bottom:1px solid var(--color-divider);font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-neutral-700)">Conversión</th><th style="text-align:right;padding:10px;border-bottom:1px solid var(--color-divider);font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-neutral-700)">1.er contacto</th></tr></thead>
+            <tbody><sc-for list="{{ byAsesor }}" as="a" hint-placeholder-count="3"><tr><td style="padding:12px 10px;border-bottom:1px solid var(--color-divider);font-weight:700">{{ a.name }}</td><td style="padding:12px 10px;border-bottom:1px solid var(--color-divider);text-align:right">{{ a.n }}</td><td style="padding:12px 10px;border-bottom:1px solid var(--color-divider);text-align:right">{{ a.open }}</td><td style="padding:12px 10px;border-bottom:1px solid var(--color-divider);text-align:right">{{ a.closed }}</td><td style="padding:12px 10px;border-bottom:1px solid var(--color-divider);text-align:right;font-weight:800">{{ a.conv }}</td><td style="padding:12px 10px;border-bottom:1px solid var(--color-divider);text-align:right">{{ a.resp }}</td></tr></sc-for></tbody>
+          </table>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{ v.leads }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <input type="search" value="{{ q }}" onChange="{{ onQ }}" placeholder="Buscar nombre, email, teléfono, ref…" aria-label="Buscar leads" style="flex:1 1 240px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);color:var(--color-text)">
+          <select value="{{ fs }}" data-f="fs" onChange="{{ onF }}" aria-label="Estado" style="min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);color:var(--color-text)"><option value="">Todos los estados</option><sc-for list="{{ statusOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o.k }}">{{ o.l }}</option></sc-for></select>
+          <select value="{{ fk }}" data-f="fk" onChange="{{ onF }}" aria-label="Motivo" style="min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);color:var(--color-text)"><option value="">Todos los motivos</option><sc-for list="{{ kindOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o.k }}">{{ o.l }}</option></sc-for></select>
+          <sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ false }}"><select value="{{ fa }}" data-f="fa" onChange="{{ onF }}" aria-label="Asesor" style="min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);color:var(--color-text)"><option value="">Todos los asesores</option><option value="none">Sin asignar</option><sc-for list="{{ asesorOpts }}" as="o" hint-placeholder-count="2"><option value="{{ o.k }}">{{ o.l }}</option></sc-for></select></sc-if>
+        </div>
+        <p style="margin:0;font-size:14px;color:var(--color-neutral-700)">{{ leadCount }}</p>
+        <div style="border-radius:16px;background:var(--color-surface);border:1px solid var(--color-divider);overflow-x:auto">
+          <table style="width:100%;min-width:760px;border-collapse:collapse;font-size:14px">
+            <thead><tr><th style="text-align:left;padding:12px 14px;border-bottom:1px solid var(--color-divider);font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-neutral-700)">Fecha</th><th style="text-align:left;padding:12px 14px;border-bottom:1px solid var(--color-divider);font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-neutral-700)">Lead</th><th style="text-align:left;padding:12px 14px;border-bottom:1px solid var(--color-divider);font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-neutral-700)">Teléfono</th><th style="text-align:left;padding:12px 14px;border-bottom:1px solid var(--color-divider);font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-neutral-700)">Motivo</th><th style="text-align:left;padding:12px 14px;border-bottom:1px solid var(--color-divider);font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-neutral-700)">Asesor</th><th style="text-align:left;padding:12px 14px;border-bottom:1px solid var(--color-divider);font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-neutral-700)">Estado</th></tr></thead>
+            <tbody><sc-for list="{{ rows }}" as="l" hint-placeholder-count="8"><tr data-id="{{ l.id }}" onClick="{{ openLead }}" style="cursor:pointer" style-hover="background:var(--color-bg)"><td style="padding:12px 14px;border-bottom:1px solid var(--color-divider);white-space:nowrap"><span style="display:flex;flex-direction:column"><b>{{ l.date }}</b><span style="font-size:12px;color:var(--color-neutral-600)">{{ l.time }} · {{ l.ref }}</span></span></td><td style="padding:12px 14px;border-bottom:1px solid var(--color-divider)"><span style="display:flex;flex-direction:column"><b>{{ l.name }}</b><span style="font-size:12px;color:var(--color-neutral-700)">{{ l.email }}</span></span></td><td style="padding:12px 14px;border-bottom:1px solid var(--color-divider);white-space:nowrap">{{ l.phone }}</td><td style="padding:12px 14px;border-bottom:1px solid var(--color-divider)">{{ l.kindL }}</td><td style="padding:12px 14px;border-bottom:1px solid var(--color-divider)">{{ l.asName }}</td><td style="padding:12px 14px;border-bottom:1px solid var(--color-divider)"><span style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:{{ l.sBg }};font-size:13px;font-weight:700;white-space:nowrap"><span style="width:8px;height:8px;border-radius:50%;background:{{ l.sC }}"></span>{{ l.status }}</span></td></tr></sc-for></tbody>
+          </table>
+          <sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:28px;text-align:center;color:var(--color-neutral-700)">No hay leads con estos filtros.</p></sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ v.tareas }}" hint-placeholder-val="{{ false }}">
+        <sc-if value="{{ tasksMissing }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:0;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--color-gold) 18%,transparent);font-weight:600">Falta la tabla de tareas en la base de datos.</p></sc-if>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px"><sc-for list="{{ tKpis }}" as="k" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:16px;background:var(--color-surface);border:1px solid var(--color-divider)"><span style="font-size:13px;font-weight:700;color:var(--color-neutral-700)">{{ k.l }}</span><span style="font-size:30px;font-weight:800;line-height:1;color:{{ k.c }}">{{ k.v }}</span></div></sc-for></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px;align-items:start">
+          <section style="padding:20px;border-radius:16px;background:var(--color-surface);border:1px solid var(--color-divider);display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;flex-direction:column;gap:2px"><h2 style="margin:0;font-size:18px">Leads pendientes de gestionar</h2><span style="font-size:13px;color:var(--color-neutral-700)">Se generan solos a partir del estado y la última actividad.</span></div>
+            <sc-if value="{{ noAuto }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:18px;border-radius:12px;background:var(--color-bg);text-align:center;color:var(--color-neutral-700);font-weight:600">Todo al día. No hay leads pendientes.</p></sc-if>
+            <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
+              <sc-for list="{{ autoTasks }}" as="t" hint-placeholder-count="5"><li><button type="button" data-id="{{ t.id }}" onClick="{{ openLead }}" style="width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--color-divider);background:var(--color-bg);color:var(--color-text);text-align:left;cursor:pointer" style-hover="border-color:var(--color-gold)"><span style="flex:none;width:10px;height:10px;border-radius:50%;background:{{ t.c }}"></span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-weight:700">{{ t.why }}</span><span style="font-size:13px;color:var(--color-neutral-700)">{{ t.name }} · {{ t.ref }}</span></span><span style="flex:none;font-size:12px;font-weight:700;color:var(--color-neutral-600)">{{ t.age }}</span></button></li></sc-for>
+            </ul>
+          </section>
+          <section style="padding:20px;border-radius:16px;background:var(--color-surface);border:1px solid var(--color-divider);display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px"><h2 style="margin:0;font-size:18px">{{ tTitle }}</h2><div role="group" aria-label="Filtro" style="display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--color-bg);border:1px solid var(--color-divider)"><sc-for list="{{ tfOpts }}" as="r" hint-placeholder-count="4"><button type="button" data-tf="{{ r.k }}" onClick="{{ setTf }}" aria-pressed="{{ r.on }}" style="min-height:32px;padding:0 12px;border:0;border-radius:999px;background:{{ r.bg }};color:{{ r.fg }};font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer">{{ r.l }}</button></sc-for></div></div>
+            <form onSubmit="{{ addTask }}" style="display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:12px;background:var(--color-bg);border:1px solid var(--color-divider)">
+              <input name="title" required="" maxlength="160" placeholder="Nueva tarea: llamar, enviar dosier, pedir documentación…" aria-label="Título de la tarea" style="min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);color:var(--color-text)">
+              <div style="display:flex;flex-wrap:wrap;gap:8px">
+                <input name="due" type="datetime-local" aria-label="Fecha límite" style="flex:1 1 180px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);color:var(--color-text)">
+                <select name="priority" aria-label="Prioridad" style="flex:0 1 120px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);color:var(--color-text)"><option value="normal">Normal</option><option value="alta">Alta</option><option value="baja">Baja</option></select>
+                <select name="lead_id" aria-label="Lead" style="flex:1 1 180px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);color:var(--color-text)"><option value="">Sin lead</option><sc-for list="{{ leadOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o.k }}">{{ o.l }}</option></sc-for></select>
+                <sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ false }}"><select name="assigned_to" defaultValue="{{ meId }}" aria-label="Responsable" style="flex:1 1 160px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);color:var(--color-text)"><sc-for list="{{ asesorOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.k }}">{{ o.l }}</option></sc-for></select></sc-if>
+                <button type="submit" style="min-height:40px;padding:0 18px;border-radius:999px;border:0;background:var(--color-gold);color:#16130e;font-weight:800;cursor:pointer">Añadir</button>
+              </div>
+            </form>
+            <sc-if value="{{ noTasks }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:18px;text-align:center;color:var(--color-neutral-700);font-weight:600">No hay tareas en esta vista.</p></sc-if>
+            <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
+              <sc-for list="{{ taskRows }}" as="t" hint-placeholder-count="5"><li style="display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid {{ t.bd }};background:var(--color-bg)">
+                <button type="button" data-id="{{ t.id }}" onClick="{{ toggleTask }}" disabled="{{ t.locked }}" aria-label="{{ t.chkLbl }}" aria-pressed="{{ t.doneA }}" style="flex:none;width:26px;height:26px;margin-top:1px;border-radius:50%;border:2px solid {{ t.chkBd }};background:{{ t.chkBg }};color:#16130e;display:grid;place-items:center;font-size:14px;font-weight:900;cursor:pointer">{{ t.chk }}</button>
+                <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span style="font-weight:700;text-decoration:{{ t.deco }};opacity:{{ t.op }}">{{ t.title }}</span><span style="display:flex;flex-wrap:wrap;gap:6px 10px;font-size:12px;color:var(--color-neutral-700)"><span style="font-weight:800;color:{{ t.dueC }}">{{ t.due }}</span><span>{{ t.who }}</span><sc-if value="{{ t.pri }}"><span style="padding:1px 8px;border-radius:999px;background:{{ t.priBg }};font-weight:700;color:var(--color-text)">{{ t.pri }}</span></sc-if></span><sc-if value="{{ t.lead }}"><button type="button" data-id="{{ t.lead }}" onClick="{{ openLead }}" style="align-self:flex-start;border:0;background:none;padding:0;color:var(--color-gold-deep);font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer">{{ t.leadName }}</button></sc-if></span>
+                <sc-if value="{{ t.canDel }}"><button type="button" data-id="{{ t.id }}" onClick="{{ delTask }}" aria-label="Eliminar tarea" style="flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--color-divider);background:transparent;color:var(--color-neutral-700);cursor:pointer">✕</button></sc-if>
+              </li></sc-for>
+            </ul>
+          </section>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ v.horarios }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <div role="group" aria-label="Zona horaria" style="display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--color-surface);border:1px solid var(--color-divider)"><sc-for list="{{ tzOpts }}" as="r" hint-placeholder-count="2"><button type="button" data-tz="{{ r.k }}" onClick="{{ setTz }}" aria-pressed="{{ r.on }}" style="min-height:34px;padding:0 14px;border:0;border-radius:999px;background:{{ r.bg }};color:{{ r.fg }};font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer">{{ r.l }}</button></sc-for></div>
+          <sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Datos" style="display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--color-surface);border:1px solid var(--color-divider)"><sc-for list="{{ srcOpts }}" as="r" hint-placeholder-count="2"><button type="button" data-src="{{ r.k }}" onClick="{{ setSrc }}" aria-pressed="{{ r.on }}" style="min-height:34px;padding:0 14px;border:0;border-radius:999px;background:{{ r.bg }};color:{{ r.fg }};font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer">{{ r.l }}</button></sc-for></div></sc-if>
+        </div>
+        <section style="padding:20px;border-radius:16px;background:var(--color-surface);border:1px solid var(--color-divider);display:flex;flex-direction:column;gap:12px;overflow-x:auto">
+          <h2 style="margin:0;font-size:18px">{{ heatTitle }}</h2>
+          <div style="min-width:680px;display:grid;grid-template-columns:44px repeat(24,minmax(0,1fr));gap:3px;font-size:11px">
+            <span></span><sc-for list="{{ hours }}" as="h" hint-placeholder-count="24"><span style="text-align:center;color:var(--color-neutral-600);font-variant-numeric:tabular-nums">{{ h }}</span></sc-for>
+            <sc-for list="{{ heat }}" as="row" hint-placeholder-count="7"><span style="font-weight:700;color:var(--color-neutral-700);display:flex;align-items:center">{{ row.d }}</span><sc-for list="{{ row.c }}" as="c" hint-placeholder-count="24"><span title="{{ c.t }}" style="height:28px;border-radius:6px;background:color-mix(in srgb,var(--color-gold) {{ c.p }}%,var(--color-bg));border:{{ c.b }}"></span></sc-for></sc-for>
+          </div>
+          <p style="margin:0;font-size:13px;color:var(--color-neutral-700)">Recuadro = horario de oficina en Asunción (L–V 9:00–18:00, UTC−3). Más intenso = más actividad.</p>
+        </section>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+          <sc-for list="{{ bestSlots }}" as="b" hint-placeholder-count="3"><div style="padding:18px;border-radius:16px;background:var(--color-surface);border:1px solid var(--color-divider);display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:700;color:var(--color-neutral-700)">{{ b.k }}</span><span style="font-size:22px;font-weight:800">{{ b.v }}</span><span style="font-size:13px;color:var(--color-neutral-600)">{{ b.s }}</span></div></sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ v.seguridad }}" hint-placeholder-val="{{ false }}">
+        <section style="max-width:640px;display:flex;flex-direction:column;gap:16px;padding:24px;border-radius:16px;background:var(--color-surface);border:1px solid var(--color-divider)">
+          <h2 style="margin:0;font-size:20px">Verificación en dos pasos</h2>
+          <p style="margin:0;font-size:15px;line-height:1.55;color:var(--color-neutral-700)">Además de la contraseña, pide un código de 6 dígitos de una app de autenticación cada vez que entras. Así, aunque alguien conozca tu contraseña, no puede acceder al panel.</p>
+          <sc-if value="{{ mfaOn }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,#3d9a5b 16%,transparent);font-weight:700">✓ Activada en tu cuenta</p></sc-if>
+          <sc-if value="{{ mfaNa }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:14px;color:var(--color-neutral-700)">Disponible cuando el panel esté conectado a la base de datos.</p></sc-if>
+          <sc-if value="{{ mfaOff }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ mfaStart }}" disabled="{{ mfaBusy }}" style="align-self:flex-start;min-height:46px;padding:0 20px;border:0;border-radius:999px;background:var(--color-gold);color:#16130e;font:inherit;font-weight:800;cursor:pointer">Activar verificación en dos pasos</button></sc-if>
+          <sc-if value="{{ mfaNew }}" hint-placeholder-val="{{ false }}">
+            <form onSubmit="{{ mfaFinish }}" style="display:flex;flex-direction:column;gap:12px">
+              <p style="margin:0;font-size:15px;line-height:1.5">1. Escanea este código QR con tu app de autenticación.</p>
+              <div role="img" aria-label="Código QR para la app de autenticación" style="{{ mfaQrStyle }}"></div>
+              <p style="margin:0;font-size:13px;color:var(--color-neutral-700)">¿No puedes escanearlo? Introduce esta clave a mano: <code style="user-select:all">{{ mfaSecret }}</code></p>
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">2. Escribe el código que muestra la app<input name="code" inputmode="numeric" autocomplete="one-time-code" maxLength="7" required="" style="min-height:48px;max-width:220px;padding:0 16px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-bg);color:var(--color-text);font:inherit;font-size:20px;letter-spacing:.25em"></label>
+              <button type="submit" disabled="{{ mfaBusy }}" style="align-self:flex-start;min-height:46px;padding:0 20px;border:0;border-radius:999px;background:var(--color-gold);color:#16130e;font:inherit;font-weight:800;cursor:pointer">Confirmar y activar</button>
+            </form>
+          </sc-if>
+          <sc-if value="{{ hasMfaMsg }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin:0;font-size:14px;font-weight:600">{{ mfaMsg }}</p></sc-if>
+          <h2 style="margin:8px 0 0;font-size:20px">Contraseña</h2>
+          <p style="margin:0;font-size:15px;line-height:1.55;color:var(--color-neutral-700)">Usa una contraseña larga y única: 14 caracteres o más, que no uses en otros sitios. Tras 5 intentos fallidos el acceso se bloquea 15 minutos. Para cambiarla, cierra sesión y usa «¿Has olvidado tu contraseña?».</p>
+        </section>
+      </sc-if>
+      <sc-if value="{{ v.actividad }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ actTypes }}" as="t" hint-placeholder-count="6"><button type="button" data-t="{{ t.k }}" onClick="{{ setAf }}" style="min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--color-divider);background:{{ t.bg }};color:{{ t.fg }};font-size:13px;font-weight:700;cursor:pointer">{{ t.l }}</button></sc-for></div>
+        <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
+          <sc-for list="{{ feed }}" as="a" hint-placeholder-count="8"><li style="display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:var(--color-surface);border:1px solid var(--color-divider)"><span style="flex:none;width:10px;height:10px;margin-top:6px;border-radius:50%;background:{{ a.c }}"></span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span style="font-weight:700">{{ a.title }}</span><span style="font-size:13px;color:var(--color-neutral-700)">{{ a.note }}</span><button type="button" data-id="{{ a.lead }}" onClick="{{ openLead }}" style="align-self:flex-start;border:0;background:none;padding:0;color:var(--color-gold-deep);font-size:13px;font-weight:700;cursor:pointer;text-decoration:underline">{{ a.leadName }}</button></span><span style="flex:none;font-size:12px;color:var(--color-neutral-600);text-align:right;white-space:nowrap">{{ a.when }}<br>{{ a.actor }}</span></li></sc-for>
+        </ol>
+      </sc-if>
+
+      <sc-if value="{{ v.visitas }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px"><sc-for list="{{ vKpis }}" as="k" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:16px;background:var(--color-surface);border:1px solid var(--color-divider)"><span style="font-size:13px;font-weight:700;color:var(--color-neutral-700)">{{ k.l }}</span><span style="font-size:30px;font-weight:800;line-height:1">{{ k.v }}</span><span style="font-size:12px;color:var(--color-neutral-600)">{{ k.s }}</span></div></sc-for></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px">
+          <section style="padding:20px;border-radius:16px;background:var(--color-surface);border:1px solid var(--color-divider);display:flex;flex-direction:column;gap:12px"><h2 style="margin:0;font-size:18px">Páginas más vistas</h2><sc-for list="{{ topPages }}" as="f" hint-placeholder-count="6"><div style="display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:700"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ f.l }}</span><span>{{ f.n }}</span></div><div style="height:10px;border-radius:999px;background:var(--color-bg);overflow:hidden"><div style="height:100%;width:{{ f.w }};border-radius:999px;background:var(--color-gold)"></div></div></div></sc-for></section>
+          <section style="padding:20px;border-radius:16px;background:var(--color-surface);border:1px solid var(--color-divider);display:flex;flex-direction:column;gap:12px"><h2 style="margin:0;font-size:18px">Dispositivo y origen</h2><sc-for list="{{ devs }}" as="f" hint-placeholder-count="6"><div style="display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:700"><span>{{ f.l }}</span><span>{{ f.n }}</span></div><div style="height:10px;border-radius:999px;background:var(--color-bg);overflow:hidden"><div style="height:100%;width:{{ f.w }};border-radius:999px;background:var(--color-gold-deep)"></div></div></div></sc-for></section>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ showLogTable }}" hint-placeholder-val="{{ false }}">
+        <div style="border-radius:16px;background:var(--color-surface);border:1px solid var(--color-divider);overflow-x:auto">
+          <div style="display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 14px;border-bottom:1px solid var(--color-divider)"><span style="font-size:13px;color:var(--color-neutral-700)">Las IPs están ocultas por defecto.</span><button type="button" onClick="{{ toggleIp }}" aria-pressed="{{ ipPressed }}" style="display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-bg);color:var(--color-text);font-size:13px;font-weight:700;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>{{ ipBtn }}</button></div>
+          <table style="width:100%;min-width:760px;border-collapse:collapse;font-size:14px">
+            <thead><tr><sc-for list="{{ logCols }}" as="c" hint-placeholder-count="6"><th style="text-align:left;padding:12px 14px;border-bottom:1px solid var(--color-divider);font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-neutral-700)">{{ c }}</th></sc-for></tr></thead>
+            <tbody><sc-for list="{{ logRows }}" as="r" hint-placeholder-count="10"><tr><sc-for list="{{ r.c }}" as="x" hint-placeholder-count="6"><td style="padding:10px 14px;border-bottom:1px solid var(--color-divider);white-space:nowrap;max-width:280px;overflow:hidden;text-overflow:ellipsis">{{ x }}</td></sc-for></tr></sc-for></tbody>
+          </table>
+          <p style="margin:0;padding:12px 14px;font-size:12px;color:var(--color-neutral-600)">IP anonimizada: el último bloque se guarda a 0 (RGPD). {{ logNote }}</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ v.equipo }}" hint-placeholder-val="{{ false }}">
+        <div style="border-radius:16px;background:var(--color-surface);border:1px solid var(--color-divider);overflow-x:auto">
+          <table style="width:100%;min-width:720px;border-collapse:collapse;font-size:14px">
+            <thead><tr><th style="text-align:left;padding:12px 14px;border-bottom:1px solid var(--color-divider);font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-neutral-700)">Persona</th><th style="text-align:left;padding:12px 14px;border-bottom:1px solid var(--color-divider);font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-neutral-700)">Rol</th><th style="text-align:right;padding:12px 14px;border-bottom:1px solid var(--color-divider);font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-neutral-700)">Leads</th><th style="text-align:right;padding:12px 14px;border-bottom:1px solid var(--color-divider);font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-neutral-700)">Cerrados</th><th style="text-align:left;padding:12px 14px;border-bottom:1px solid var(--color-divider);font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-neutral-700)">Acceso</th></tr></thead>
+            <tbody><sc-for list="{{ team }}" as="p" hint-placeholder-count="3"><tr><td style="padding:12px 14px;border-bottom:1px solid var(--color-divider)"><span style="display:flex;flex-direction:column"><b>{{ p.name }}</b><span style="font-size:12px;color:var(--color-neutral-700)">{{ p.email }}</span></span></td><td style="padding:12px 14px;border-bottom:1px solid var(--color-divider)"><select data-id="{{ p.id }}" value="{{ p.role }}" onChange="{{ setRole }}" disabled="{{ p.self }}" aria-label="Rol de {{ p.name }}" style="min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-bg);color:var(--color-text)"><option value="admin">Administrador</option><option value="asesor">Asesor</option></select></td><td style="padding:12px 14px;border-bottom:1px solid var(--color-divider);text-align:right">{{ p.n }}</td><td style="padding:12px 14px;border-bottom:1px solid var(--color-divider);text-align:right">{{ p.closed }}</td><td style="padding:12px 14px;border-bottom:1px solid var(--color-divider)"><button type="button" data-id="{{ p.id }}" onClick="{{ toggleActive }}" disabled="{{ p.self }}" style="min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--color-divider);background:{{ p.aBg }};color:{{ p.aFg }};font-size:13px;font-weight:700;cursor:pointer">{{ p.aL }}</button></td></tr></sc-for></tbody>
+          </table>
+          <p style="margin:0;padding:12px 14px;font-size:13px;color:var(--color-neutral-700)">{{ teamNote }}</p>
+        </div>
+        <section style="padding:20px;border-radius:16px;background:var(--color-surface);border:1px solid var(--color-divider);overflow-x:auto">
+          <h2 style="margin:0 0 12px;font-size:18px">Permisos por rol</h2>
+          <table style="width:100%;min-width:480px;border-collapse:collapse;font-size:14px"><thead><tr><th style="text-align:left;padding:10px;border-bottom:1px solid var(--color-divider)">Acción</th><th style="padding:10px;border-bottom:1px solid var(--color-divider)">Administrador</th><th style="padding:10px;border-bottom:1px solid var(--color-divider)">Asesor</th></tr></thead><tbody><sc-for list="{{ perms }}" as="p" hint-placeholder-count="10"><tr><td style="padding:10px;border-bottom:1px solid var(--color-divider)">{{ p.l }}</td><td style="padding:10px;border-bottom:1px solid var(--color-divider);text-align:center;font-weight:800">{{ p.a }}</td><td style="padding:10px;border-bottom:1px solid var(--color-divider);text-align:center;font-weight:800">{{ p.s }}</td></tr></sc-for></tbody></table>
+        </section>
+      </sc-if>
+    </div></sc-if>
+    </main>
+  </div>
+</div>
+
+<sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeLeadBg }}" style="position:fixed;inset:0;z-index:50;background:color-mix(in srgb,#000 45%,transparent);display:flex;justify-content:flex-end">
+    <aside data-adm-drawer="" role="dialog" aria-modal="true" aria-label="Ficha del lead" data-stop="" style="width:min(620px,100%);height:100%;overflow-y:auto;background:var(--color-bg);border-left:1px solid var(--color-divider);display:flex;flex-direction:column">
+      <header style="position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;gap:12px;padding:20px 22px;background:var(--color-bg);border-bottom:1px solid var(--color-divider)">
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;font-weight:700;color:var(--color-gold-deep)">Ficha técnica · {{ L.ref }}</span><h2 style="margin:0;font-size:24px;line-height:1.15">{{ L.name }}</h2><span style="font-size:13px;color:var(--color-neutral-700)">Recibido el {{ L.created }} · {{ L.kindL }}</span></div>
+        <button type="button" onClick="{{ closeLead }}" aria-label="Cerrar ficha" style="flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--color-divider);background:var(--color-surface);color:var(--color-text);font-size:18px;cursor:pointer">✕</button>
+      </header>
+      <div style="padding:20px 22px 40px;display:flex;flex-direction:column;gap:18px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--color-neutral-700)">Estado<select value="{{ L.status }}" onChange="{{ setStatus }}" disabled="{{ L.noStatus }}" style="min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);color:var(--color-text);font-weight:700"><sc-for list="{{ statusOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o.k }}">{{ o.l }}</option></sc-for></select></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--color-neutral-700)">Asesor asignado<select value="{{ L.assigned }}" onChange="{{ setAssign }}" disabled="{{ L.noAssign }}" style="min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);color:var(--color-text);font-weight:700"><option value="">Sin asignar</option><sc-for list="{{ asesorOpts }}" as="o" hint-placeholder-count="2"><option value="{{ o.k }}">{{ o.l }}</option></sc-for></select></label>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+          <div style="padding:14px;border-radius:14px;background:var(--color-surface);border:1px solid var(--color-divider)"><span style="display:block;font-size:12px;color:var(--color-neutral-700);font-weight:700">Veces cerrado</span><span style="font-size:22px;font-weight:800">{{ L.closed }}</span></div>
+          <div style="padding:14px;border-radius:14px;background:var(--color-surface);border:1px solid var(--color-divider)"><span style="display:block;font-size:12px;color:var(--color-neutral-700);font-weight:700">1.er contacto</span><span style="font-size:22px;font-weight:800">{{ L.resp }}</span></div>
+          <div style="padding:14px;border-radius:14px;background:var(--color-surface);border:1px solid var(--color-divider)"><span style="display:block;font-size:12px;color:var(--color-neutral-700);font-weight:700">Actividades</span><span style="font-size:22px;font-weight:800">{{ L.nActs }}</span></div>
+        </div>
+        <section style="padding:18px;border-radius:16px;background:var(--color-surface);border:1px solid var(--color-divider);display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h3 style="margin:0;font-size:16px">Datos del contacto</h3><sc-if value="{{ L.canEdit }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ toggleEdit }}" style="min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-bg);color:var(--color-text);font-size:13px;font-weight:700;cursor:pointer">{{ editLbl }}</button></sc-if></div>
+          <sc-if value="{{ notEditing }}" hint-placeholder-val="{{ true }}">
+            <dl style="margin:0;display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:8px 14px;font-size:14px"><sc-for list="{{ L.fields }}" as="f" hint-placeholder-count="8"><dt style="color:var(--color-neutral-700);font-weight:700">{{ f.k }}</dt><dd style="margin:0;word-break:break-word">{{ f.v }}</dd></sc-for></dl>
+          </sc-if>
+          <sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><sc-for list="{{ editFields }}" as="f" hint-placeholder-count="6"><label style="display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:var(--color-neutral-700)">{{ f.l }}<input name="{{ f.k }}" value="{{ f.v }}" onChange="{{ onDraft }}" style="min-height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--color-divider);background:var(--color-bg);color:var(--color-text)"></label></sc-for></div>
+            <label style="display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:var(--color-neutral-700)">Mensaje<textarea name="message" value="{{ draftMsg }}" onChange="{{ onDraft }}" rows="4" style="padding:10px 14px;border-radius:12px;border:1px solid var(--color-divider);background:var(--color-bg);color:var(--color-text)"></textarea></label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" onClick="{{ saveEdit }}" style="min-height:42px;padding:0 18px;border-radius:999px;border:0;background:var(--color-gold);color:#16130e;font-weight:800;cursor:pointer">Guardar cambios</button><button type="button" onClick="{{ delLead }}" style="min-height:42px;padding:0 18px;border-radius:999px;border:1px solid #d4483b;background:transparent;color:var(--color-text);font-weight:700;cursor:pointer">Eliminar lead</button></div>
+          </sc-if>
+        </section>
+        <sc-if value="{{ L.canNote }}" hint-placeholder-val="{{ false }}">
+          <form onSubmit="{{ addAct }}" style="padding:18px;border-radius:16px;background:var(--color-surface);border:1px solid var(--color-divider);display:flex;flex-direction:column;gap:10px">
+            <h3 style="margin:0;font-size:16px">Registrar actividad</h3>
+            <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ actPick }}" as="t" hint-placeholder-count="4"><button type="button" data-t="{{ t.k }}" onClick="{{ setActType }}" aria-pressed="{{ t.on }}" style="min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--color-divider);background:{{ t.bg }};color:{{ t.fg }};font-size:13px;font-weight:700;cursor:pointer">{{ t.l }}</button></sc-for></div>
+            <textarea value="{{ actNote }}" onChange="{{ onActNote }}" rows="3" placeholder="Qué se ha hablado, próximos pasos…" aria-label="Nota" style="padding:10px 14px;border-radius:12px;border:1px solid var(--color-divider);background:var(--color-bg);color:var(--color-text)"></textarea>
+            <button type="submit" style="align-self:flex-start;min-height:42px;padding:0 18px;border-radius:999px;border:0;background:var(--color-gold);color:#16130e;font-weight:800;cursor:pointer">Añadir al historial</button>
+          </form>
+        </sc-if>
+        <section style="padding:18px;border-radius:16px;background:var(--color-surface);border:1px solid var(--color-divider);display:flex;flex-direction:column;gap:10px">
+          <h3 style="margin:0;font-size:16px">Tareas de este lead</h3>
+          <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px">
+            <sc-for list="{{ L.tasks }}" as="t" hint-placeholder-count="2"><li style="display:flex;align-items:center;gap:10px"><button type="button" data-id="{{ t.id }}" onClick="{{ toggleTask }}" disabled="{{ t.locked }}" aria-label="{{ t.chkLbl }}" style="flex:none;width:24px;height:24px;border-radius:50%;border:2px solid {{ t.chkBd }};background:{{ t.chkBg }};color:#16130e;display:grid;place-items:center;font-size:13px;font-weight:900;cursor:pointer">{{ t.chk }}</button><span style="flex:1;min-width:0;font-size:14px;font-weight:600;text-decoration:{{ t.deco }};opacity:{{ t.op }}">{{ t.title }}</span><span style="flex:none;font-size:12px;font-weight:800;color:{{ t.dueC }}">{{ t.due }}</span></li></sc-for>
+          </ul>
+          <sc-if value="{{ L.canNote }}" hint-placeholder-val="{{ false }}"><form onSubmit="{{ addLeadTask }}" style="display:flex;flex-wrap:wrap;gap:8px"><input name="title" required="" maxlength="160" placeholder="Nueva tarea para este lead" aria-label="Nueva tarea" style="flex:1 1 200px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-bg);color:var(--color-text)"><input name="due" type="datetime-local" aria-label="Fecha límite" style="flex:0 1 190px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-bg);color:var(--color-text)"><button type="submit" style="min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--color-gold);color:#16130e;font-weight:800;cursor:pointer">Añadir</button></form></sc-if>
+        </section>
+        <section style="display:flex;flex-direction:column;gap:10px">
+          <h3 style="margin:0;font-size:16px">Historial</h3>
+          <ol style="list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--color-divider);display:flex;flex-direction:column;gap:14px">
+            <sc-for list="{{ L.timeline }}" as="a" hint-placeholder-count="4"><li style="position:relative;display:flex;flex-direction:column;gap:2px"><span style="position:absolute;left:-23px;top:4px;width:12px;height:12px;border-radius:50%;background:{{ a.c }};border:2px solid var(--color-bg)"></span><span style="font-weight:700;font-size:14px">{{ a.title }}</span><sc-if value="{{ a.note }}"><span style="font-size:13px;color:var(--color-neutral-800)">{{ a.note }}</span></sc-if><span style="font-size:12px;color:var(--color-neutral-600)">{{ a.when }} · {{ a.actor }}</span></li></sc-for>
+          </ol>
+        </section>
+      </div>
+    </aside>
+  </div>
+</sc-if>
+
+<sc-if value="{{ newOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;z-index:60;background:color-mix(in srgb,#000 45%,transparent);display:grid;place-items:center;padding:16px">
+    <form onSubmit="{{ createLead }}" role="dialog" aria-modal="true" aria-label="Nuevo lead" style="width:min(560px,100%);max-height:calc(100svh - 32px);overflow-y:auto;padding:24px;border-radius:20px;background:var(--color-bg);border:1px solid var(--color-divider);display:flex;flex-direction:column;gap:12px">
+      <h2 style="margin:0;font-size:22px">Nuevo lead</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
+        <label style="display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:var(--color-neutral-700)">Nombre *<input name="name" required="" style="min-height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--color-divider);background:var(--color-surface);color:var(--color-text)"></label>
+        <label style="display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:var(--color-neutral-700)">Email *<input name="email" type="email" required="" style="min-height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--color-divider);background:var(--color-surface);color:var(--color-text)"></label>
+        <label style="display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:var(--color-neutral-700)">Teléfono<input name="phone" style="min-height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--color-divider);background:var(--color-surface);color:var(--color-text)"></label>
+        <label style="display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:var(--color-neutral-700)">País<input name="country" value="España" style="min-height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--color-divider);background:var(--color-surface);color:var(--color-text)"></label>
+        <label style="display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:var(--color-neutral-700)">Motivo<select name="kind" style="min-height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--color-divider);background:var(--color-surface);color:var(--color-text)"><sc-for list="{{ kindOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o.k }}">{{ o.l }}</option></sc-for></select></label>
+        <label style="display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:var(--color-neutral-700)">Asesor<select name="assigned_to" style="min-height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--color-divider);background:var(--color-surface);color:var(--color-text)"><option value="">Sin asignar</option><sc-for list="{{ asesorOpts }}" as="o" hint-placeholder-count="2"><option value="{{ o.k }}">{{ o.l }}</option></sc-for></select></label>
+      </div>
+      <label style="display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:var(--color-neutral-700)">Mensaje / razón<textarea name="message" rows="3" style="padding:10px 14px;border-radius:12px;border:1px solid var(--color-divider);background:var(--color-surface);color:var(--color-text)"></textarea></label>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" onClick="{{ closeNew }}" style="min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--color-divider);background:transparent;color:var(--color-text);font-weight:700;cursor:pointer">Cancelar</button><button type="submit" style="min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--color-gold);color:#16130e;font-weight:800;cursor:pointer">Crear lead</button></div>
+    </form>
+  </div>
+</sc-if>
+
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div role="status" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:80;padding:12px 20px;border-radius:999px;background:var(--color-text);color:var(--color-bg);font-weight:700;box-shadow:var(--shadow-lg)">{{ toast }}</div></sc-if>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { ipShow: false, tf: 'pendientes', ready: false, me: null, data: null, view: 'resumen', sel: null, q: '', fs: '', fk: '', fa: '', range: 30, tz: 'madrid', hsrc: 'leads', err: '', loginErr: '', busy: false, toast: '', edit: false, draft: {}, actType: 'nota', actNote: '', newOpen: false, af: '', mode: 'light' };
+  SC = { 'Nuevo': '#f7c548', 'Pendiente de revisión': '#9b9fa6', 'Contactado': 'oklch(0.68 0.11 235)', 'En seguimiento': 'oklch(0.66 0.1 170)', 'Cerrado': 'oklch(0.6 0.14 145)' };
+  AC = { creado: '#f7c548', estado: 'oklch(0.68 0.11 235)', asignado: 'oklch(0.66 0.1 170)', editado: '#9b9fa6', nota: '#a8740f', llamada: 'oklch(0.6 0.14 145)', email: 'oklch(0.62 0.12 280)', visita: 'oklch(0.65 0.14 40)' };
+  AL = { creado: 'Lead creado', estado: 'Cambio de estado', asignado: 'Asignación', editado: 'Datos editados', nota: 'Nota', llamada: 'Llamada', email: 'Email', visita: 'Visita / videollamada' };
+
+  componentDidMount() {
+    const de = document.documentElement; de.dataset.aqTone = 'gris';
+    let m = 'light'; try { m = localStorage.getItem('aq_admin_mode') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (_) {}
+    de.dataset.aqMode = m; this.setState({ mode: m });
+    const A = window.AQAdmin; if (!A) { this.setState({ ready: true, loginErr: 'No se pudo cargar el módulo de datos.' }); return; }
+    A.session().then(me => { if (me && me.mfa) { this.setState({ ready: true, mfaStep: true }); return; } this.setState({ me, ready: true }); if (me) this.load(); }).catch(e => this.setState({ ready: true, loginErr: e.message }));
+    this.onKey = e => { if (e.key === 'Escape') { if (this.state.newOpen) this.setState({ newOpen: false }); else if (this.state.sel) this.closeLead(); } };
+    window.addEventListener('keydown', this.onKey);
+  }
+  componentWillUnmount() { window.removeEventListener('keydown', this.onKey); }
+  load = async () => {
+    this.setState({ busy: true });
+    try { const data = await window.AQAdmin.load(); const m = location.hash.match(/lead=([\w-]+)/); this.setState({ data, busy: false, err: '' }); if (m && !this.state.sel) this.setState({ sel: m[1] }); }
+    catch (e) { this.setState({ busy: false, err: e.message }); }
+  };
+  flash(t) { this.setState({ toast: t }); clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toast: '' }), 2600); }
+  admin() { return this.state.me && this.state.me.role === 'admin'; }
+  tzName() { return this.state.tz === 'asuncion' ? 'Etc/GMT+3' : 'Europe/Madrid'; }
+  fd(iso, o) { try { return new Intl.DateTimeFormat('es-ES', Object.assign({ timeZone: 'Europe/Madrid' }, o)).format(new Date(iso)); } catch (_) { return ''; } }
+  dt(iso) { return this.fd(iso, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); }
+  dur(ms) { if (ms == null || isNaN(ms)) return '—'; const h = ms / 36e5; return h < 1 ? Math.round(h * 60) + ' min' : h < 48 ? Math.round(h) + ' h' : Math.round(h / 24) + ' días'; }
+  pname(id) { const p = (this.state.data && this.state.data.profiles || []).find(x => x.id === id); return p ? p.full_name : (id ? 'Usuario' : 'Sistema'); }
+  hw(iso) { const d = new Date(iso), tz = this.tzName(); const h = +new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hourCycle: 'h23', timeZone: tz }).format(d); const w = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: tz }).format(d)); return [w, h]; }
+
+  onLogin = async (e) => {
+    e.preventDefault(); const f = new FormData(e.currentTarget); this.setState({ busy: true, loginErr: '' });
+    try { const me = await window.AQAdmin.signIn(f.get('email'), f.get('password')); if (me && me.mfa) { this.setState({ busy: false, mfaStep: true }); return; } this.setState({ me, busy: false, view: 'resumen' }); this.load(); }
+    catch (er) { this.setState({ busy: false, loginErr: er.message }); }
+  };
+  onReset = async () => { const em = prompt('Escribe tu correo y te enviaremos un enlace para cambiar la contraseña:'); if (!em) return; await window.AQAdmin.resetPassword(em); this.setState({ loginErr: 'Si el correo existe, recibirás un enlace en unos minutos.' }); };
+  onMfa = async (e) => {
+    e.preventDefault(); const code = new FormData(e.currentTarget).get('code'); this.setState({ busy: true, loginErr: '' });
+    try { const me = await window.AQAdmin.verifyMfa(code); this.setState({ me, busy: false, mfaStep: false, view: 'resumen' }); this.load(); }
+    catch (er) { this.setState({ busy: false, loginErr: er.message }); }
+  };
+  secLoad = async () => { try { this.setState({ mfaInfo: await window.AQAdmin.mfaStatus() }); } catch (_) { this.setState({ mfaInfo: { available: false, on: false } }); } };
+  mfaStart = async () => { this.setState({ mfaMsg: '', mfaBusy: true }); try { this.setState({ mfaNew: await window.AQAdmin.mfaEnroll(), mfaBusy: false }); } catch (er) { this.setState({ mfaMsg: er.message, mfaBusy: false }); } };
+  mfaFinish = async (e) => { e.preventDefault(); const code = new FormData(e.currentTarget).get('code'); this.setState({ mfaBusy: true, mfaMsg: '' }); try { await window.AQAdmin.mfaConfirm(this.state.mfaNew.id, code); this.setState({ mfaNew: null, mfaBusy: false, mfaMsg: 'Verificación en dos pasos activada. A partir de ahora te pediremos el código al entrar.' }); this.secLoad(); } catch (er) { this.setState({ mfaBusy: false, mfaMsg: er.message }); } };
+  logout = async () => { await window.AQAdmin.signOut(); this.setState({ me: null, data: null, sel: null }); };
+  toggleMode = () => { const m = this.state.mode === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.aqMode = m; try { localStorage.setItem('aq_admin_mode', m); } catch (_) {} this.setState({ mode: m }); };
+  go = (e) => { const v = e.currentTarget.dataset.v; this.setState({ view: v, ipShow: false }); if (v === 'seguridad') this.secLoad(); };
+  toggleIp = () => this.setState(s => ({ ipShow: !s.ipShow }));
+  setRange = (e) => this.setState({ range: +e.currentTarget.dataset.r });
+  setTz = (e) => this.setState({ tz: e.currentTarget.dataset.tz });
+  setSrc = (e) => this.setState({ hsrc: e.currentTarget.dataset.src });
+  setAf = (e) => this.setState({ af: e.currentTarget.dataset.t });
+  onQ = (e) => this.setState({ q: e.target.value });
+  onF = (e) => this.setState({ [e.currentTarget.dataset.f]: e.target.value });
+  openLead = (e) => { const id = e.currentTarget.dataset.id; this.setState({ sel: id, edit: false, actNote: '' }); history.replaceState(null, '', '#lead=' + id); };
+  closeLead = () => { this.setState({ sel: null, edit: false }); history.replaceState(null, '', location.pathname); };
+  closeLeadBg = (e) => { if (e.target === e.currentTarget) this.closeLead(); };
+  lead() { const d = this.state.data; return d && d.leads.find(l => l.id === this.state.sel); }
+  mutate = async (fn, ok) => { try { await fn(); await this.load(); if (ok) this.flash(ok); } catch (er) { this.flash(er.message); } };
+  setStatus = (e) => { const v = e.target.value; this.mutate(() => window.AQAdmin.updateLead(this.state.sel, { status: v }), 'Estado actualizado'); };
+  setAssign = (e) => { const v = e.target.value || null; this.mutate(() => window.AQAdmin.updateLead(this.state.sel, { assigned_to: v }), v ? 'Asignado · se avisa por email al asesor' : 'Lead sin asignar'); };
+  toggleEdit = () => { const L = this.lead(); this.setState(s => ({ edit: !s.edit, draft: L ? { name: L.name, email: L.email, phone: L.phone || '', country: L.country || '', property_title: L.property_title || '', goal: L.goal || '', term: L.term || '', message: L.message || '' } : {} })); };
+  onDraft = (e) => { const { name, value } = e.target; this.setState(s => ({ draft: Object.assign({}, s.draft, { [name]: value }) })); };
+  saveEdit = () => { const d = this.state.draft; if (!d.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email || '')) return this.flash('Nombre y email válidos son obligatorios'); this.mutate(() => window.AQAdmin.updateLead(this.state.sel, d), 'Lead guardado').then(() => this.setState({ edit: false })); };
+  delLead = () => { if (!confirm('¿Eliminar este lead y su historial? (derecho de supresión)')) return; const id = this.state.sel; this.setState({ sel: null, edit: false }); this.mutate(() => window.AQAdmin.deleteLead(id), 'Lead eliminado'); };
+  setActType = (e) => this.setState({ actType: e.currentTarget.dataset.t });
+  onActNote = (e) => this.setState({ actNote: e.target.value });
+  addAct = (e) => { e.preventDefault(); const n = this.state.actNote.trim(); if (!n) return this.flash('Escribe una nota'); this.mutate(() => window.AQAdmin.addActivity(this.state.sel, this.state.actType, n.slice(0, 2000)), 'Añadido al historial').then(() => this.setState({ actNote: '' })); };
+  openNew = () => this.setState({ newOpen: true });
+  closeNew = () => this.setState({ newOpen: false });
+  createLead = (e) => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.currentTarget)); if (!f.assigned_to) f.assigned_to = null; this.setState({ newOpen: false }); this.mutate(() => window.AQAdmin.createLead(f), 'Lead creado'); };
+  setRole = (e) => { const id = e.currentTarget.dataset.id, role = e.target.value; this.mutate(() => window.AQAdmin.updateProfile(id, { role }), 'Rol actualizado'); };
+  toggleActive = (e) => { const id = e.currentTarget.dataset.id, p = this.state.data.profiles.find(x => x.id === id); this.mutate(() => window.AQAdmin.updateProfile(id, { active: !p.active }), p.active ? 'Acceso desactivado' : 'Acceso activado'); };
+  setTf = (e) => this.setState({ tf: e.currentTarget.dataset.tf });
+  taskRow(d) {
+    const s = new Date(); s.setHours(0, 0, 0, 0); const e = d ? new Date(d) : null, day = 864e5;
+    if (!e) return { due: 'Sin fecha', c: 'var(--color-neutral-600)', over: false, today: false };
+    const t = e.getTime(), hm = e.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+    if (t < Date.now()) return { due: 'Vencida · ' + this.fd(d, { day: 'numeric', month: 'short' }) + ' ' + hm, c: '#d4483b', over: true, today: t >= s.getTime() };
+    if (t < s.getTime() + day) return { due: 'Hoy · ' + hm, c: 'var(--color-gold-deep)', over: false, today: true };
+    if (t < s.getTime() + 2 * day) return { due: 'Mañana · ' + hm, c: 'var(--color-text)', over: false, today: false };
+    return { due: this.fd(d, { weekday: 'short', day: 'numeric', month: 'short' }) + ' · ' + hm, c: 'var(--color-neutral-700)', over: false, today: false };
+  }
+  taskData(f, extra) {
+    const due = f.get('due'); return Object.assign({ title: String(f.get('title') || '').trim().slice(0, 160), due_at: due ? new Date(due).toISOString() : null, priority: f.get('priority') || 'normal', lead_id: f.get('lead_id') || null, assigned_to: f.get('assigned_to') || (this.state.me && this.state.me.id) }, extra || {});
+  }
+  addTask = (e) => { e.preventDefault(); const form = e.currentTarget, row = this.taskData(new FormData(form)); this.mutate(() => window.AQAdmin.createTask(row), 'Tarea añadida').then(() => form.reset()); };
+  addLeadTask = (e) => { e.preventDefault(); const form = e.currentTarget, L = this.lead(); const row = this.taskData(new FormData(form), { lead_id: L.id, assigned_to: L.assigned_to || this.state.me.id }); this.mutate(() => window.AQAdmin.createTask(row), 'Tarea añadida').then(() => form.reset()); };
+  toggleTask = (e) => { const id = e.currentTarget.dataset.id, t = (this.state.data.tasks || []).find(x => x.id === id); if (t) this.mutate(() => window.AQAdmin.updateTask(id, { done: !t.done }), t.done ? 'Tarea reabierta' : 'Tarea completada'); };
+  delTask = (e) => { const id = e.currentTarget.dataset.id; if (confirm('¿Eliminar esta tarea?')) this.mutate(() => window.AQAdmin.deleteTask(id), 'Tarea eliminada'); };
+  filtered() {
+    const d = this.state.data; if (!d) return []; const q = this.state.q.trim().toLowerCase(), { fs, fk, fa } = this.state;
+    return d.leads.filter(l => (!fs || l.status === fs) && (!fk || l.kind === fk) && (!fa || (fa === 'none' ? !l.assigned_to : l.assigned_to === fa)) && (!q || [l.name, l.email, l.phone, l.ref, l.property_title].join(' ').toLowerCase().includes(q)));
+  }
+  exportCsv = () => {
+    const rows = this.state.view === 'leads' ? this.filtered() : (this.state.data ? this.state.data.leads : []), K = window.AQAdmin.KINDS;
+    const head = ['Ref', 'Fecha', 'Nombre', 'Email', 'Teléfono', 'País', 'Motivo', 'Inmueble', 'Estado', 'Asesor', 'Veces cerrado', 'Mensaje'];
+    const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    const csv = [head].concat(rows.map(l => [l.ref, this.dt(l.created_at), l.name, l.email, l.phone, l.country, K[l.kind] || l.kind, l.property_title, l.status, l.assigned_to ? this.pname(l.assigned_to) : '', l.closed_count || 0, l.message])).map(r => r.map(q).join(';')).join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' })); a.download = 'leads-aquaterra-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+
+  renderVals() {
+    const s = this.state, A = window.AQAdmin || { STATUSES: [], KINDS: {}, live: false }, me = s.me, isAdmin = this.admin(), d = s.data || { leads: [], stats: [], acts: [], visits: [], profiles: [] };
+    const ST = A.STATUSES, K = A.KINDS, SC = this.SC, now = Date.now();
+    const pill = on => ({ bg: on ? 'var(--color-text)' : 'transparent', fg: on ? 'var(--color-bg)' : 'var(--color-text)', on: on ? 'true' : 'false' });
+    const views = [['resumen', 'Resumen'], ['leads', isAdmin ? 'Leads' : 'Mis leads'], ['tareas', 'Tareas'], ['horarios', 'Franjas horarias'], ['actividad', 'Actividad'], ['seguridad', 'Seguridad']].concat(isAdmin ? [['visitas', 'Visitas web'], ['accesos', 'Accesos al panel'], ['equipo', 'Equipo y permisos']] : []);
+    const view = views.some(v => v[0] === s.view) ? s.view : 'resumen';
+    const nuevos = d.leads.filter(l => l.status === 'Nuevo').length, now0 = Date.now(), T = d.tasks || [];
+    const lastAct = {}; (d.acts || []).forEach(a => { const t = new Date(a.created_at).getTime(); if (!lastAct[a.lead_id] || t > lastAct[a.lead_id]) lastAct[a.lead_id] = t; });
+    const openTaskLead = new Set(T.filter(t => !t.done && t.lead_id).map(t => t.lead_id)), ageL = ms => this.dur(ms);
+    const auto = [];
+    d.leads.forEach(l => { if (l.status === 'Cerrado') return; const age = now0 - new Date(l.created_at), idle = now0 - (lastAct[l.id] || new Date(l.created_at).getTime());
+      if (isAdmin && !l.assigned_to) auto.push({ id: l.id, name: l.name, ref: l.ref, why: 'Falta asignar asesor', age: 'hace ' + ageL(age), c: '#d4483b', o: 0, t: age });
+      else if (l.status === 'Nuevo' && age > 864e5) auto.push({ id: l.id, name: l.name, ref: l.ref, why: 'Sin primer contacto (+24 h)', age: 'hace ' + ageL(age), c: '#d4483b', o: 1, t: age });
+      else if (l.status === 'Nuevo') auto.push({ id: l.id, name: l.name, ref: l.ref, why: 'Lead nuevo por contactar', age: 'hace ' + ageL(age), c: '#f7c548', o: 2, t: age });
+      else if (l.status === 'Pendiente de revisión' && idle > 2 * 864e5) auto.push({ id: l.id, name: l.name, ref: l.ref, why: 'Pendiente de revisión desde hace días', age: ageL(idle) + ' sin actividad', c: '#f7c548', o: 3, t: idle });
+      else if (l.status === 'En seguimiento' && idle > 7 * 864e5) auto.push({ id: l.id, name: l.name, ref: l.ref, why: 'Seguimiento parado (+7 días)', age: ageL(idle) + ' sin actividad', c: 'oklch(0.65 0.14 40)', o: 4, t: idle });
+      else if ((l.status === 'Contactado' || l.status === 'En seguimiento') && !openTaskLead.has(l.id)) auto.push({ id: l.id, name: l.name, ref: l.ref, why: 'Sin próximo paso programado', age: ageL(idle) + ' sin actividad', c: 'oklch(0.68 0.11 235)', o: 5, t: idle });
+    });
+    auto.sort((a, b) => a.o - b.o || b.t - a.t);
+    const myOpen = T.filter(t => !t.done && me && t.assigned_to === me.id), urgent = myOpen.filter(t => t.due_at && new Date(t.due_at) < new Date(new Date().setHours(23, 59, 59, 999))).length;
+    const out = {
+      showMfa: s.ready && !me && !!s.mfaStep, onMfa: this.onMfa,
+      mfaOn: !!(s.mfaInfo && s.mfaInfo.on), mfaOff: !!(s.mfaInfo && s.mfaInfo.available && !s.mfaInfo.on && !s.mfaNew), mfaNa: !!(s.mfaInfo && !s.mfaInfo.available), mfaNew: !!s.mfaNew, mfaQr: s.mfaNew ? (String(s.mfaNew.qr).indexOf('data:') === 0 ? s.mfaNew.qr : 'data:image/svg+xml;utf8,' + encodeURIComponent(s.mfaNew.qr)) : '', mfaSecret: s.mfaNew ? s.mfaNew.secret : '', mfaQrStyle: 'width:200px;height:200px;border-radius:12px;background:#fff url("' + (s.mfaNew ? (String(s.mfaNew.qr).indexOf('data:') === 0 ? s.mfaNew.qr : 'data:image/svg+xml;utf8,' + encodeURIComponent(s.mfaNew.qr)) : '').replace(/"/g, '%22') + '") center/184px 184px no-repeat', mfaMsg: s.mfaMsg || '', hasMfaMsg: !!s.mfaMsg, mfaBusy: !!s.mfaBusy, mfaStart: this.mfaStart, mfaFinish: this.mfaFinish,
+      loading: !s.ready, showLogin: s.ready && !me && !s.mfaStep, showApp: s.ready && !!me, dataLoading: s.ready && !!me && !s.data, dataReady: !(s.ready && !!me && !s.data), live: A.live, demoMode: !A.live, busy: s.busy, loginErr: s.loginErr, onLogin: this.onLogin, onReset: this.onReset,
+      nav: views.map(([k, l]) => Object.assign({ k, l, cur: k === view ? 'page' : undefined, badge: k === 'leads' && nuevos ? String(nuevos) : k === 'tareas' && (urgent + auto.length) ? String(urgent + auto.length) : '' }, { bg: k === view ? 'var(--color-text)' : 'transparent', fg: k === view ? 'var(--color-bg)' : 'var(--color-text)' })),
+      go: this.go, logout: this.logout, toggleMode: this.toggleMode, modeLbl: s.mode === 'dark' ? 'Modo claro' : 'Modo oscuro',
+      meName: me ? me.name : '', meEmail: me ? me.email : '', meRole: me ? (isAdmin ? 'Administrador' : 'Asesor') : '', isAdmin,
+      modeTag: A.live ? 'Conectado a la base de datos' : 'Modo demostración', viewTitle: (views.find(v => v[0] === view) || [])[1], v: { [view]: true },
+      showRange: view === 'resumen' || view === 'visitas', ranges: [[7, '7 días'], [30, '30 días'], [90, '90 días']].map(([k, l]) => Object.assign({ k: String(k), l }, pill(s.range === k))), setRange: this.setRange,
+      load: this.load, refreshLbl: s.busy ? 'Actualizando…' : 'Actualizar', showExport: view === 'leads' || view === 'resumen', exportCsv: this.exportCsv, canCreate: isAdmin && view === 'leads', openNew: this.openNew,
+      err: s.err, toast: s.toast,
+      statusOpts: ST.map(k => ({ k, l: k })), kindOpts: Object.keys(K).map(k => ({ k, l: K[k] })), asesorOpts: d.profiles.filter(p => p.active).map(p => ({ k: p.id, l: p.full_name + (p.role === 'admin' ? ' (admin)' : '') })),
+      q: s.q, fs: s.fs, fk: s.fk, fa: s.fa, onQ: this.onQ, onF: this.onF, openLead: this.openLead
+    };
+    // Resumen (métricas globales sin datos personales)
+    const R = s.range, from = now - R * 864e5, st = (d.stats || []).filter(x => new Date(x.created_at).getTime() >= from), tot = st.length;
+    const closed = st.filter(x => x.status === 'Cerrado').length, resp = st.filter(x => x.first_contact_at).map(x => new Date(x.first_contact_at) - new Date(x.created_at));
+    const avgResp = resp.length ? resp.reduce((a, b) => a + b, 0) / resp.length : null;
+    const visits7 = d.visits.filter(v => v.kind === 'web' && now - new Date(v.created_at) < 7 * 864e5).length;
+    const mine = (d.stats || []).filter(x => me && x.assigned_to === me.id);
+    out.kpis = [
+      { l: 'Leads recibidos', v: String(tot), s: 'Últimos ' + R + ' días' },
+      { l: 'Sin atender', v: String((d.stats || []).filter(x => x.status === 'Nuevo').length), s: 'En estado «Nuevo»' },
+      isAdmin ? { l: 'Sin asignar', v: String((d.stats || []).filter(x => !x.assigned_to && x.status !== 'Cerrado').length), s: 'Pendientes de asesor' } : { l: 'Mis leads abiertos', v: String(mine.filter(x => x.status !== 'Cerrado').length), s: mine.length + ' asignados en total' },
+      { l: 'Tasa de cierre', v: tot ? Math.round(closed / tot * 100) + '%' : '—', s: closed + ' cerrados en el periodo' },
+      { l: 'Tiempo al 1.er contacto', v: this.dur(avgResp), s: 'Media del periodo' },
+      isAdmin ? { l: 'Visitas web', v: String(visits7), s: 'Últimos 7 días' } : { l: 'Completados (histórico)', v: String(mine.reduce((a, x) => a + (x.closed_count || 0), 0)), s: 'Veces cerrado en tus leads' }
+    ];
+    const bucket = R > 30 ? 7 : 1, nb = Math.ceil(R / bucket), cnt = Array(nb).fill(0);
+    st.forEach(x => { const i = nb - 1 - Math.floor((now - new Date(x.created_at)) / (bucket * 864e5)); if (i >= 0 && i < nb) cnt[i]++; });
+    const mx = Math.max(1, ...cnt);
+    out.byDay = cnt.map((n, i) => ({ h: (n / mx * 100).toFixed(1) + '%', t: n + ' leads · ' + this.fd(new Date(now - (nb - 1 - i) * bucket * 864e5).toISOString(), { day: 'numeric', month: 'short' }) }));
+    out.dayTitle = bucket > 1 ? 'por semana' : 'por día'; out.dayFrom = this.fd(new Date(from).toISOString(), { day: 'numeric', month: 'short' });
+    let acc = 0; const segs = ST.map(k => { const n = st.filter(x => x.status === k).length, a0 = acc; acc += n; return { k, n, a0, a1: acc }; });
+    out.donut = tot ? 'conic-gradient(' + segs.filter(g => g.n).map(g => SC[g.k] + ' ' + (g.a0 / tot * 360).toFixed(1) + 'deg ' + (g.a1 / tot * 360).toFixed(1) + 'deg').join(',') + ')' : 'var(--color-bg)';
+    out.totalRange = String(tot); out.byStatus = segs.map(g => ({ l: g.k, n: String(g.n), p: tot ? Math.round(g.n / tot * 100) + '%' : '0%', c: SC[g.k] }));
+    out.funnel = ST.map((k, i) => { const n = st.filter(x => ST.indexOf(x.status) >= i).length; return { l: k, n: String(n), p: tot ? Math.round(n / tot * 100) + '%' : '0%', w: (tot ? n / tot * 100 : 0).toFixed(1) + '%', c: SC[k] }; });
+    const kc = Object.keys(K).map(k => ({ k, n: st.filter(x => x.kind === k).length })), kmx = Math.max(1, ...kc.map(x => x.n));
+    out.byKind = kc.sort((a, b) => b.n - a.n).map(x => ({ l: K[x.k], n: String(x.n), w: (x.n / kmx * 100).toFixed(1) + '%' }));
+    out.byAsesor = d.profiles.map(p => { const a = st.filter(x => x.assigned_to === p.id), c = a.filter(x => x.status === 'Cerrado').length, r = a.filter(x => x.first_contact_at).map(x => new Date(x.first_contact_at) - new Date(x.created_at)); return { name: p.full_name + (me && p.id === me.id ? ' (tú)' : ''), n: String(a.length), open: String(a.length - c), closed: String(c), conv: a.length ? Math.round(c / a.length * 100) + '%' : '—', resp: this.dur(r.length ? r.reduce((x, y) => x + y, 0) / r.length : null) }; }).filter(x => x.n !== '0' || isAdmin);
+    // Leads
+    const rows = this.filtered();
+    out.rows = rows.slice(0, 300).map(l => ({ id: l.id, ref: l.ref, date: this.fd(l.created_at, { day: 'numeric', month: 'short', year: '2-digit' }), time: this.fd(l.created_at, { hour: '2-digit', minute: '2-digit' }), name: l.name, email: l.email, phone: l.phone || '—', kindL: K[l.kind] || l.kind, asName: l.assigned_to ? this.pname(l.assigned_to) : 'Sin asignar', status: l.status, sC: SC[l.status], sBg: 'color-mix(in srgb,' + SC[l.status] + ' 22%,transparent)' }));
+    out.noRows = !rows.length; out.leadCount = rows.length + (rows.length === 1 ? ' lead' : ' leads') + (isAdmin ? '' : ' asignados a ti') + (rows.length > 300 ? ' · mostrando 300' : '');
+    // Franjas horarias
+    out.tzOpts = [['madrid', 'Hora de Madrid'], ['asuncion', 'Hora de Asunción']].map(([k, l]) => Object.assign({ k, l }, pill(s.tz === k))); out.setTz = this.setTz;
+    out.srcOpts = [['leads', 'Leads'], ['visitas', 'Visitas']].map(([k, l]) => Object.assign({ k, l }, pill(s.hsrc === k))); out.setSrc = this.setSrc;
+    const src = isAdmin && s.hsrc === 'visitas' ? d.visits.filter(v => v.kind === 'web') : (d.stats || []);
+    const grid = Array.from({ length: 7 }, () => Array(24).fill(0)); src.forEach(x => { try { const [w, h] = this.hw(x.created_at); if (w >= 0) grid[w][h]++; } catch (_) {} });
+    const gmx = Math.max(1, ...grid.flat()), off = s.tz === 'asuncion' ? 0 : (() => { try { const o = z => { const p = new Intl.DateTimeFormat('en-US', { timeZone: z, timeZoneName: 'shortOffset' }).formatToParts(new Date()).find(x => x.type === 'timeZoneName').value.match(/GMT([+-]\d+)?/); return p && p[1] ? +p[1] : 0; }; return o('Europe/Madrid') + 3; } catch (_) { return 5; } })();
+    const days = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+    out.hours = Array.from({ length: 24 }, (_, i) => String(i)); out.heatTitle = (s.hsrc === 'visitas' && isAdmin ? 'Visitas' : 'Leads') + ' por día y hora · ' + (s.tz === 'asuncion' ? 'Asunción (UTC−3)' : 'Madrid');
+    out.heat = grid.map((r, w) => ({ d: days[w], c: r.map((n, h) => { const pyH = ((h - off) % 24 + 24) % 24, office = w < 5 && pyH >= 9 && pyH < 18; return { p: String(n ? Math.round(18 + n / gmx * 82) : 0), t: days[w] + ' ' + h + ':00 · ' + n, b: office ? '1.5px solid color-mix(in srgb,var(--color-text) 35%,transparent)' : '1.5px solid transparent' }; }) }));
+    const slots = []; grid.forEach((r, w) => r.forEach((n, h) => slots.push({ w, h, n }))); slots.sort((a, b) => b.n - a.n);
+    const byH = Array(24).fill(0); grid.forEach(r => r.forEach((n, h) => byH[h] += n)); const peakH = byH.indexOf(Math.max(...byH));
+    const byW = grid.map(r => r.reduce((a, b) => a + b, 0)); const peakW = byW.indexOf(Math.max(...byW));
+    out.bestSlots = [
+      { k: 'Franja con más actividad', v: slots[0] && slots[0].n ? days[slots[0].w] + ' ' + slots[0].h + ':00–' + (slots[0].h + 1) + ':00' : '—', s: (slots[0] ? slots[0].n : 0) + ' registros' },
+      { k: 'Hora punta', v: byH[peakH] ? peakH + ':00–' + (peakH + 1) + ':00' : '—', s: s.tz === 'asuncion' ? 'Hora de Asunción' : 'Hora de Madrid' },
+      { k: 'Día con más actividad', v: byW[peakW] ? days[peakW] : '—', s: byW[peakW] + ' registros' }
+    ];
+    // Actividad
+    const leadById = {}; d.leads.forEach(l => { leadById[l.id] = l; });
+    const act = a => ({ c: this.AC[a.type] || '#9b9fa6', title: a.type === 'estado' ? (a.from_status + ' → ' + a.to_status) : a.type === 'asignado' ? 'Asignado a ' + (a.note || 'nadie') : this.AL[a.type] || a.type, note: a.type === 'asignado' ? '' : (a.note || ''), when: this.dt(a.created_at), actor: this.pname(a.actor), lead: a.lead_id, leadName: leadById[a.lead_id] ? leadById[a.lead_id].name + ' · ' + leadById[a.lead_id].ref : 'Lead' });
+    out.actTypes = [['', 'Todo'], ['estado', 'Estados'], ['asignado', 'Asignaciones'], ['nota', 'Notas'], ['llamada', 'Llamadas'], ['email', 'Emails'], ['visita', 'Visitas'], ['creado', 'Altas']].map(([k, l]) => Object.assign({ k, l }, pill(s.af === k))); out.setAf = this.setAf;
+    out.feed = d.acts.filter(a => !s.af || a.type === s.af).slice(0, 150).map(act);
+    // Visitas y accesos (solo admin)
+    const vw = d.visits.filter(v => v.kind === 'web' && now - new Date(v.created_at) < R * 864e5), today = new Date().toDateString();
+    const ips = new Set(vw.map(v => v.ip_anon)), mob = vw.filter(v => v.device === 'Móvil').length;
+    out.vKpis = [{ l: 'Visitas hoy', v: String(d.visits.filter(v => v.kind === 'web' && new Date(v.created_at).toDateString() === today).length), s: 'Páginas vistas' }, { l: 'Visitas en el periodo', v: String(vw.length), s: 'Últimos ' + R + ' días' }, { l: 'Visitantes únicos', v: String(ips.size), s: 'Por IP anonimizada' }, { l: 'Desde móvil', v: vw.length ? Math.round(mob / vw.length * 100) + '%' : '—', s: mob + ' visitas' }];
+    const top = (arr, key, n) => { const m = {}; arr.forEach(x => { const k = key(x) || '(directo)'; m[k] = (m[k] || 0) + 1; }); const l = Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, n), mm = Math.max(1, ...l.map(x => x[1])); return l.map(([k, v]) => ({ l: k, n: String(v), w: (v / mm * 100).toFixed(1) + '%' })); };
+    out.topPages = top(vw, v => v.path, 8);
+    out.devs = top(vw, v => v.device, 3).concat(top(vw, v => v.country ? 'País: ' + v.country : '', 3), top(vw, v => { try { return v.referrer ? 'Desde ' + new URL(v.referrer).hostname.replace('www.', '') : 'Acceso directo'; } catch (_) { return 'Acceso directo'; } }, 4));
+    out.showLogTable = view === 'visitas' || view === 'accesos';
+    const ipShow = !!this.state.ipShow, ipv = x => !x || x === '—' ? '—' : ipShow ? x : '•••.•••.•••.•••';
+    out.toggleIp = this.toggleIp; out.ipBtn = ipShow ? 'Ocultar IPs' : 'Mostrar IPs'; out.ipPressed = ipShow ? 'true' : 'false';
+    if (view === 'accesos') { out.logCols = ['Fecha y hora', 'Usuario', 'IP', 'Dispositivo', 'Navegador', 'País']; out.logRows = d.visits.filter(v => v.kind === 'admin').slice(0, 200).map(v => ({ c: [this.dt(v.created_at), v.user_email || '—', ipv(v.ip_anon), v.device || '—', v.browser || '—', v.country || '—'] })); out.logNote = 'Cada inicio de sesión en /admin queda registrado.'; }
+    else { out.logCols = ['Fecha y hora', 'IP', 'Página', 'Dispositivo', 'Navegador', 'País', 'Origen']; out.logRows = vw.slice(0, 200).map(v => ({ c: [this.dt(v.created_at), ipv(v.ip_anon), v.path || '/', v.device || '—', v.browser || '—', v.country || '—', v.referrer || 'Directo'] })); out.logNote = 'Se excluyen robots y PageSpeed. Últimas 200.'; }
+    // Equipo
+    out.team = d.profiles.map(p => { const a = (d.stats || []).filter(x => x.assigned_to === p.id); return { id: p.id, name: p.full_name, email: p.email || '', role: p.role, self: me && p.id === me.id, n: String(a.length), closed: String(a.filter(x => x.status === 'Cerrado').length), aL: p.active ? 'Activo' : 'Desactivado', aBg: p.active ? 'color-mix(in srgb,oklch(0.6 0.14 145) 22%,transparent)' : 'transparent', aFg: 'var(--color-text)' }; });
+    out.setRole = this.setRole; out.toggleActive = this.toggleActive;
+    out.teamNote = A.live ? 'Para dar de alta a alguien, créalo en la base de datos. Aparecerá aquí como asesor y podrás cambiar su rol.' : 'Demo: los cambios se guardan solo en este navegador.';
+    out.perms = [['Ver todos los leads', '✓', 'Solo asignados'], ['Crear leads', '✓', '—'], ['Editar datos del lead', '✓', '—'], ['Asignar asesor', '✓', '—'], ['Cambiar estado', '✓', '✓ (sus leads)'], ['Añadir notas y actividades', '✓', '✓ (sus leads)'], ['Ver métricas globales', '✓', '✓ (sin datos personales)'], ['Exportar CSV', '✓', '✓ (sus leads)'], ['Eliminar leads', '✓', '—'], ['Ver visitas web e IP', '✓', '—'], ['Ver accesos al panel', '✓', '—'], ['Gestionar equipo y roles', '✓', '—']].map(([l, a, x]) => ({ l, a, s: x }));
+    // Ficha del lead
+    const L = this.lead(); out.hasSel = !!L; out.closeLead = this.closeLead; out.closeLeadBg = this.closeLeadBg;
+    if (L) {
+      const mineL = me && L.assigned_to === me.id, la = d.acts.filter(a => a.lead_id === L.id).sort((a, b) => b.created_at.localeCompare(a.created_at));
+      out.L = { ref: L.ref, name: L.name, created: this.dt(L.created_at), kindL: K[L.kind] || L.kind, status: L.status, assigned: L.assigned_to || '', noStatus: !(isAdmin || mineL), noAssign: !isAdmin, canEdit: isAdmin, canNote: isAdmin || mineL,
+        closed: String(L.closed_count || 0), resp: L.first_contact_at ? this.dur(new Date(L.first_contact_at) - new Date(L.created_at)) : 'Pendiente', nActs: String(la.length),
+        fields: [['Email', L.email], ['Teléfono', L.phone], ['País', L.country], ['Motivo', K[L.kind] || L.kind], ['Inmueble', L.property_title ? L.property_title + (L.property_id ? ' (' + L.property_id + ')' : '') : ''], ['Objetivo', L.goal], ['Plazo', L.term], ['Guía', L.guide], ['Origen', L.source], ['Mensaje', L.message], ['Consentimiento', L.consent_at ? this.dt(L.consent_at) + (L.consent_text ? ' · ' + L.consent_text : '') : ''], ['Última actualización', this.dt(L.updated_at)]].filter(f => f[1]).map(([k, v]) => ({ k, v })),
+        timeline: la.map(act) };
+      out.setStatus = this.setStatus; out.setAssign = this.setAssign; out.toggleEdit = this.toggleEdit; out.editLbl = s.edit ? 'Cancelar' : 'Editar'; out.editing = s.edit && isAdmin; out.notEditing = !(s.edit && isAdmin);
+      out.editFields = [['name', 'Nombre'], ['email', 'Email'], ['phone', 'Teléfono'], ['country', 'País'], ['property_title', 'Inmueble'], ['goal', 'Objetivo'], ['term', 'Plazo']].map(([k, l]) => ({ k, l, v: s.draft[k] || '' })); out.draftMsg = s.draft.message || '';
+      out.onDraft = this.onDraft; out.saveEdit = this.saveEdit; out.delLead = this.delLead;
+      out.actPick = [['nota', 'Nota'], ['llamada', 'Llamada'], ['email', 'Email'], ['visita', 'Visita']].map(([k, l]) => Object.assign({ k, l }, pill(s.actType === k))); out.setActType = this.setActType; out.actNote = s.actNote; out.onActNote = this.onActNote; out.addAct = this.addAct;
+    }
+    // Tareas
+    const tRow = t => { const r = this.taskRow(t.due_at), lk = leadById[t.lead_id], can = isAdmin || (me && t.assigned_to === me.id); return { id: t.id, title: t.title, due: t.done ? 'Hecha · ' + (t.done_at ? this.fd(t.done_at, { day: 'numeric', month: 'short' }) : '') : r.due, dueC: t.done ? 'oklch(0.6 0.14 145)' : r.c, who: isAdmin ? 'Responsable: ' + this.pname(t.assigned_to) : (t.created_by && t.created_by !== (me && me.id) ? 'Asignada por ' + this.pname(t.created_by) : 'Tuya'), pri: t.priority === 'alta' ? 'Prioridad alta' : t.priority === 'baja' ? 'Baja' : '', priBg: t.priority === 'alta' ? 'color-mix(in srgb,#d4483b 22%,transparent)' : 'var(--color-surface)', lead: lk ? lk.id : '', leadName: lk ? lk.name + ' · ' + lk.ref : '', locked: !can, canDel: isAdmin || (me && t.created_by === me.id), chk: t.done ? '✓' : '', chkLbl: t.done ? 'Reabrir tarea' : 'Marcar como hecha', doneA: t.done ? 'true' : 'false', chkBg: t.done ? 'oklch(0.6 0.14 145)' : 'transparent', chkBd: t.done ? 'oklch(0.6 0.14 145)' : r.over ? '#d4483b' : 'var(--color-neutral-500)', bd: !t.done && r.over ? 'color-mix(in srgb,#d4483b 55%,transparent)' : 'var(--color-divider)', deco: t.done ? 'line-through' : 'none', op: t.done ? '0.6' : '1', over: !t.done && r.over }; };
+    const tf = s.tf, all = T.slice().sort((a, b) => (a.done - b.done) || ((a.due_at ? new Date(a.due_at) : 9e15) - (b.due_at ? new Date(b.due_at) : 9e15)));
+    const flt = all.filter(t => tf === 'todas' ? true : tf === 'hechas' ? t.done : tf === 'vencidas' ? (!t.done && t.due_at && new Date(t.due_at) < now0) : !t.done);
+    out.taskRows = flt.slice(0, 200).map(tRow); out.noTasks = !flt.length; out.tTitle = isAdmin ? 'Tareas del equipo' : 'Mis tareas';
+    out.tfOpts = [['pendientes', 'Pendientes'], ['vencidas', 'Vencidas'], ['hechas', 'Hechas'], ['todas', 'Todas']].map(([k, l]) => Object.assign({ k, l }, pill(tf === k))); out.setTf = this.setTf;
+    out.autoTasks = auto.slice(0, 60); out.noAuto = !auto.length; out.tasksMissing = !!d.tasksMissing;
+    const openAll = T.filter(t => !t.done);
+    out.tKpis = [{ l: 'Leads por gestionar', v: String(auto.length), c: auto.length ? '#d4483b' : 'var(--color-text)' }, { l: 'Tareas vencidas', v: String(openAll.filter(t => t.due_at && new Date(t.due_at) < now0).length), c: 'var(--color-text)' }, { l: 'Para hoy', v: String(openAll.filter(t => this.taskRow(t.due_at).today && new Date(t.due_at) >= now0).length), c: 'var(--color-text)' }, { l: 'Completadas (7 días)', v: String(T.filter(t => t.done && t.done_at && now0 - new Date(t.done_at) < 7 * 864e5).length), c: 'oklch(0.6 0.14 145)' }];
+    out.leadOpts = d.leads.filter(l => l.status !== 'Cerrado').slice(0, 300).map(l => ({ k: l.id, l: l.name + ' · ' + l.ref })); out.meId = me ? me.id : '';
+    out.addTask = this.addTask; out.toggleTask = this.toggleTask; out.delTask = this.delTask; out.addLeadTask = this.addLeadTask;
+    if (out.L) out.L.tasks = T.filter(t => t.lead_id === L.id).sort((a, b) => a.done - b.done).map(tRow);
+    out.newOpen = s.newOpen && isAdmin; out.closeNew = this.closeNew; out.createLead = this.createLead;
+    return out;
+  }
+}
+</script>
+</body>
+</html>
