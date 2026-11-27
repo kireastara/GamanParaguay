@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#111820">
+<title>Mi cuenta · YVY Capital</title>
+<meta name="robots" content="noindex">
+<script>document.documentElement.classList.add("js");try{var c=JSON.parse(localStorage.getItem("yvy_consentimiento"));if(!c||c.v!==1||Date.now()-new Date(c.fecha)>3.2e10)throw 0}catch(e){document.documentElement.classList.add("con-galletas")}</script>
+<link rel="preload" href="../assets/fuentes/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fuentes/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-base="../" data-pagina="cliente">
+
+<main>
+  <div class="wrap cl-panel" id="vista-panel" hidden>
+    <div class="cl-saludo">
+      <div>
+        <span class="eyebrow">Mi cuenta</span>
+        <h1 class="h-seccion" id="saludo">Hola</h1>
+      </div>
+      <div class="hero__ctas" style="margin-top:0">
+        <a class="btn btn--oro" href="../simulador/index.html">Nueva simulación</a>
+        <button class="btn btn--linea" type="button" id="btn-salir">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <div class="cl-kpis" id="kpis"></div>
+
+    <section>
+      <h2 class="cl-h2">Mis propuestas</h2>
+      <div class="cl-lista" id="lista-sol"></div>
+    </section>
+
+    <section>
+      <h2 class="cl-h2">Residencias favoritas</h2>
+      <div id="lista-favs"></div>
+    </section>
+  </div>
+</main>
+
+<script src="../js/consentimiento.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/moneda.js"></script>
+<script src="../js/db.js"></script>
+<script src="../js/scoring.js"></script>
+<script src="../js/pdf.js"></script>
+<script src="../js/propiedades-data.js"></script>
+<script src="../js/app.js"></script>
+<script src="cliente.js"></script>
+</body>
+</html>

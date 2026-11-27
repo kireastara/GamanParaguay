@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#111820">
+<title>YVY Capital · Invertí en Paraguay en dólares</title>
+<script>document.documentElement.classList.add("js");try{var c=JSON.parse(localStorage.getItem("yvy_consentimiento"));if(!c||c.v!==1||Date.now()-new Date(c.fecha)>3.2e10)throw 0}catch(e){document.documentElement.classList.add("con-galletas")}</script>
+<meta name="description" content="Casas frente al Lago Ypacaraí y departamentos sobre plano en Asunción con 10 % de entrada. Pedí información y te asesoramos sin que tengas que viajar.">
+<link rel="preload" href="assets/fuentes/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fuentes/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="preload" as="image" href="assets/videos/portada-poster.webp" type="image/webp" media="(min-width: 761px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/videos/portada-poster-movil.webp" type="image/webp" media="(max-width: 760px)" fetchpriority="high">
+</head>
+<body data-base="" data-pagina="inicio" data-intro>
+
+<main id="inicio">
+
+  <!-- PORTADA: vídeo de fondo (assets/videos/), velo oscuro, título y buscador.
+       El vídeo lo maneja js/video-fondo.js (pantalla, conexión, pausa); sin vídeo queda la imagen poster.
+       Encima, el logo de partículas doradas (js/particulas.js), inspirado en Grupo Oro. -->
+  <section class="hc" id="hc" data-video-fondo="portada" aria-labelledby="hc-titulo">
+    <div class="hc__media" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 760px)" srcset="assets/videos/portada-poster-movil.webp" type="image/webp">
+        <source media="(max-width: 760px)" srcset="assets/videos/portada-poster-movil.jpg">
+        <source srcset="assets/videos/portada-poster.webp" type="image/webp">
+        <img class="hc__poster" src="assets/videos/portada-poster.jpg" alt="" width="1920" height="1080" fetchpriority="high">
+      </picture>
+      <video class="hc__video" muted loop playsinline preload="none" disablepictureinpicture
+        data-src="assets/videos/portada.mp4" data-src-movil="assets/videos/portada-movil.mp4"></video>
+    </div>
+    <div class="hc__velo" aria-hidden="true"></div>
+    <canvas id="particulas" aria-hidden="true"></canvas>
+
+    <div class="wrap hc__contenido">
+      <span class="eyebrow">San Bernardino · Asunción · Paraguay</span>
+      <h1 class="hp__titulo hc__titulo" id="hc-titulo" aria-label="La tierra de las grandes oportunidades">
+        <span class="hp__linea"><span>La tierra</span></span>
+        <span class="hp__linea"><span>de las grandes</span></span>
+        <span class="hp__linea"><span><em>oportunidades</em></span></span>
+      </h1>
+      <p class="lead">Casas frente al Lago Ypacaraí y departamentos sobre plano en Asunción con 10 % de entrada. Te asesoramos de principio a fin, sin que tengas que viajar.</p>
+      <div class="hero__ctas">
+        <a class="btn btn--oro" href="#solicitar">Solicitar información</a>
+        <a class="btn btn--linea" href="propiedades/index.html">Ver propiedades disponibles</a>
+      </div>
+    </div>
+
+    <!-- Buscador: sin JavaScript también funciona (envía los filtros a Propiedades por GET) -->
+    <div class="wrap hc__buscar">
+      <form class="buscador" id="buscador" action="propiedades/index.html" method="get" role="search" aria-label="Buscar propiedades">
+        <fieldset class="buscador__op">
+          <legend class="sr">Operación</legend>
+          <label><input type="radio" name="op" value="venta" checked><span>Comprar</span></label>
+          <label><input type="radio" name="op" value="alquiler"><span>Alquilar</span></label>
+        </fieldset>
+        <div class="buscador__campos">
+          <label class="buscador__campo"><span>Tipo</span>
+            <select name="tipo"><option value="">Todos</option><option>Casa</option><option>Departamento</option><option>Dúplex</option><option>Terreno</option><option>Local</option><option>Oficina</option></select>
+          </label>
+          <label class="buscador__campo"><span>Ubicación</span>
+            <select name="ciudad" id="buscador-ciudad"><option value="">Todas</option><option>San Bernardino</option><option>Asunción</option></select>
+          </label>
+          <label class="buscador__campo"><span>Presupuesto máx.</span>
+            <select name="max" id="buscador-max">
+              <option value="">Sin límite</option><option value="250000">US$ 250.000</option><option value="350000">US$ 350.000</option><option value="500000">US$ 500.000</option><option value="1000000">US$ 1.000.000</option>
+            </select>
+          </label>
+          <label class="buscador__campo"><span>Dormitorios</span>
+            <select name="dorm"><option value="">Indistinto</option><option value="2">2 o más</option><option value="3">3 o más</option><option value="4">4 o más</option></select>
+          </label>
+          <button class="btn btn--oro buscador__btn" type="submit">Buscar</button>
+        </div>
+      </form>
+    </div>
+
+    <button class="hc__pausa" type="button" id="hc-pausa" data-video-pausa aria-pressed="false" aria-label="Pausar el vídeo de fondo" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pausa" d="M9 6v12M15 6v12"/><path class="i-play" d="M8 5.5v13l11-6.5z"/></svg>
+    </button>
+  </section>
+
+  <!-- Datos clave, debajo de la portada -->
+  <div class="hp__cinta hp__cinta--suelta" role="region" aria-label="Datos clave">
+    <div class="hp__cinta-in">
+        <span>10 % de entrada sobre plano</span><span>4 % de impuesto efectivo al alquiler</span><span>Libre repatriación de ganancias</span><span>Comprá sin viajar</span><span>Renta temporal 8–12 % en USD</span><span>San Bernardino · Lago Ypacaraí</span>
+        <span aria-hidden="true">10 % de entrada sobre plano</span><span aria-hidden="true">4 % de impuesto efectivo al alquiler</span><span aria-hidden="true">Libre repatriación de ganancias</span><span aria-hidden="true">Comprá sin viajar</span><span aria-hidden="true">Renta temporal 8–12 % en USD</span><span aria-hidden="true">San Bernardino · Lago Ypacaraí</span>
+    </div>
+  </div>
+
+  <!-- DESTACADAS -->
+  <section class="banda">
+    <div class="wrap">
+      <div class="cabecera">
+        <span class="eyebrow">Colección San Bernardino</span>
+        <h2 class="h-seccion">Residencias <em>seleccionadas</em> junto al lago</h2>
+        <p class="lead">Diez casas en la ciudad de verano del Paraguay, cada una con galería, ubicación y números para el inversor.</p>
+      </div>
+      <div class="dest-grid" id="destacadas"></div>
+      <div class="seccion-pie"><a class="enlace-oro" href="propiedades/index.html">Ver las 10 residencias <svg><use href="#i-flecha"/></svg></a></div>
+    </div>
+  </section>
+
+  <!-- CIFRAS -->
+  <section class="banda banda--marfil">
+    <div class="wrap">
+      <div class="cabecera">
+        <span class="eyebrow">Por qué Paraguay</span>
+        <h2 class="h-seccion">Un mercado en dólares, con impuestos <em>bajos</em></h2>
+      </div>
+      <div class="cifras">
+        <div class="cifra"><strong>1.697 <span class="unidad">US$/m²</span></strong><p>Precio medio en Asunción (marzo 2025), unos 1.471 €/m²</p></div>
+        <div class="cifra"><strong>10 <span class="unidad">%</span></strong><p>De entrada para comprar sobre plano. El resto en cuotas al promotor, sin banco</p></div>
+        <div class="cifra"><strong>4 <span class="unidad">%</span></strong><p>Impuesto efectivo sobre el alquiler (fiscalidad 10-10-10)</p></div>
+        <div class="cifra"><strong>+60.000</strong><p>Nuevos residentes al año; 29.765 solo en el primer semestre de 2026</p></div>
+      </div>
+      <div class="seccion-pie"><a class="enlace-oro" href="invertir/index.html">Cómo invertir siendo extranjero <svg><use href="#i-flecha"/></svg></a></div>
+    </div>
+  </section>
+
+  <!-- ACCESOS -->
+  <section class="banda">
+    <div class="wrap">
+      <div class="cabecera">
+        <span class="eyebrow">Cómo empezar</span>
+        <h2 class="h-seccion">Elegí tu forma de <em>invertir</em></h2>
+      </div>
+      <div class="accesos">
+        <a class="acceso" href="proyectos/index.html">
+          <img src="assets/img/urbanizacion.jpg" alt="" loading="lazy">
+          <small>Proyectos a futuro</small>
+          <h3>Sobre plano y lotes</h3>
+          <p>Entrás con el 10 % y pagás en cuotas mientras se construye.</p>
+          <span class="enlace-oro">Ver proyectos <svg><use href="#i-flecha"/></svg></span>
+        </a>
+        <a class="acceso" href="simulador/index.html">
+          <img src="assets/img/lago-costa.jpg" alt="" loading="lazy">
+          <small>Simulador con IA</small>
+          <h3>¿Lote o departamento?</h3>
+          <p>Contanos tu capital y tu perfil: te damos una propuesta en PDF.</p>
+          <span class="enlace-oro">Calcular mi inversión <svg><use href="#i-flecha"/></svg></span>
+        </a>
+        <a class="acceso" href="invertir/index.html">
+          <img src="assets/img/anfiteatro.jpg" alt="" loading="lazy">
+          <small>Guía para extranjeros</small>
+          <h3>Comprar sin viajar</h3>
+          <p>Pasaporte, poder notarial y libre repatriación de ganancias.</p>
+          <span class="enlace-oro">Leer la guía <svg><use href="#i-flecha"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLICITUD: el objetivo de la página. Lo maneja el formulario de contacto de js/app.js
+       (se guarda como consulta en Supabase); "Propiedad de interés" se completa con la cartera. -->
+  <section class="banda" id="solicitar">
+    <div class="wrap contacto">
+      <div>
+        <span class="eyebrow">Hablá con un asesor</span>
+        <h2 class="h-seccion">Pedí información o agendá una <em>visita</em></h2>
+        <p class="lead">Dejanos tus datos y te escribimos en el día, estés en Madrid, Buenos Aires o São Paulo. Te mandamos fotos, precios y la documentación de la propiedad que elijas.</p>
+        <div class="canales">
+          <a class="canal" id="canal-wa" href="#" target="_blank" rel="noopener"><span><small>¿Preferís escribirnos ya?</small><b>WhatsApp <span id="wa-num">+595 981 000 000</span></b></span><svg width="22" height="22"><use href="#i-wa"/></svg></a>
+        </div>
+      </div>
+      <form class="form" id="form-contacto" novalidate>
+        <h3>Solicitar información</h3>
+        <p class="form__sub">Sin compromiso. Respondemos en el día.</p>
+        <div class="campos">
+          <div class="campo campo--full"><label for="c-nombre">Nombre</label><input type="text" id="c-nombre" autocomplete="name"></div>
+          <div class="campo"><label for="c-tel">WhatsApp</label><span class="tel"><select id="c-pre" data-prefijos aria-label="Prefijo del país"></select><input type="tel" id="c-tel" autocomplete="tel-national" inputmode="tel" placeholder="600 000 000"></span></div>
+          <div class="campo"><label for="c-email">Email</label><input type="email" id="c-email" autocomplete="email"></div>
+          <div class="trampa" aria-hidden="true"><label for="c-web">No completar este campo</label><input type="text" id="c-web" tabindex="-1" autocomplete="off"></div>
+          <div class="campo campo--full">
+            <label for="c-interes">Propiedad de interés</label>
+            <select id="c-interes" data-cartera>
+              <option>Todavía no sé: quiero asesoramiento</option>
+              <option>Una casa en San Bernardino</option>
+              <option>Un departamento sobre plano en Asunción</option>
+              <option>Un lote</option>
+              <option>Agendar una visita</option>
+            </select>
+          </div>
+          <label class="check campo--full"><input type="checkbox" id="c-consentimiento"><span>Acepto que YVY Capital guarde mis datos para responder mi consulta. <a href="privacidad/index.html">Política de privacidad</a></span></label>
+        </div>
+        <p class="error" id="c-error" role="alert"></p>
+        <button class="btn btn--oro" type="submit" style="margin-top:8px">Solicitar información</button>
+        <div id="c-ok" hidden></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script src="js/consentimiento.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/config.js"></script>
+<script src="js/moneda.js"></script>
+<script src="js/db.js"></script>
+<script src="js/scoring.js"></script>
+<script src="js/propiedades-data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/portada.js"></script>
+<script src="js/particulas.js"></script>
+</body>
+</html>

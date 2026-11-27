@@ -1,0 +1,23 @@
+{
+  "functions": {
+    "api/chat.js": { "maxDuration": 30, "includeFiles": "js/propiedades-data.js" }
+  },
+  "redirects": [
+    { "source": "/login", "destination": "/ingresar/", "permanent": false },
+    { "source": "/backoffice", "destination": "/ingresar/", "permanent": false }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=86400" }]
+    },
+    {
+      "source": "/assets/fuentes/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/(css|js)/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    }
+  ]
+}
